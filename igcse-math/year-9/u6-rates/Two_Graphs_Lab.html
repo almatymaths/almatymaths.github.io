@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Two Graphs Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root { --bg: #F6F8FB; --card: #FFFFFF; --ink: #14203A; --muted: #5C6678; --navy: #0A2240; --line: #D9E1EC; --grid: #E3EAF3; --grid2: #BFD0E4; --a: #0A2240; --b: #C8102E; --hl: #FFE27A; --ok: #1E7A4A; --chip: #EEF2F8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0D1422; --card: #151F31; --ink: #E7ECF4; --muted: #A3AEC2; --navy: #9DC0F0; --line: #2A3850; --grid: #1F2B40; --grid2: #34476A; --a: #CFE0FA; --b: #FF6B7C; --hl: #6B5A12; --ok: #6FD39C; --chip: #1E2A40; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0D1422; --card: #151F31; --ink: #E7ECF4; --muted: #A3AEC2; --navy: #9DC0F0; --line: #2A3850; --grid: #1F2B40; --grid2: #34476A; --a: #CFE0FA; --b: #FF6B7C; --hl: #6B5A12; --ok: #6FD39C; --chip: #1E2A40; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 800 clamp(26px, 4vw, 38px)/1.1 "Bricolage Grotesque", sans-serif; margin: 0; color: var(--navy); text-wrap: balance; }
+.kick { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.lead { margin: 6px 0 16px; color: var(--muted); max-width: 70ch; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.presets button, .tg button { font: 700 15px inherit; font-family: inherit; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.presets button.on { background: var(--navy); color: var(--bg); border-color: var(--navy); }
+.main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+.card h2 { font: 800 17px "Bricolage Grotesque", sans-serif; margin: 2px 0 4px; color: var(--navy); }
+svg.g { width: 100%; height: auto; display: block; touch-action: manipulation; }
+svg.g text { font-family: "Atkinson Hyperlegible", sans-serif; fill: var(--ink); }
+.seg { cursor: pointer; }
+.calc { display: grid; gap: 6px; font-size: 17px; }
+.calc .big { font-size: 20px; font-weight: 700; color: var(--navy); }
+.fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; line-height: 1.15; margin: 0 2px; } .fr span { padding: 0 4px; } .fr span:first-child { border-bottom: 1.5px solid currentColor; }
+.ctrls { display: grid; gap: 10px; margin-top: 10px; }
+.row { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 8px 12px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 2px solid transparent; }
+.row.on { border-color: var(--b); background: color-mix(in srgb, var(--b) 8%, transparent); }
+.row b.n { font: 800 18px "Bricolage Grotesque", sans-serif; color: var(--b); }
+.row label { font-size: 13px; color: var(--muted); display: grid; gap: 2px; } .row label span b { color: var(--ink); font-size: 15px; }
+input[type=range] { width: 100%; accent-color: var(--navy); }
+.tg { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; } .tg button.on { border-color: var(--ok); color: var(--ok); }
+.note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.dms { margin-top: 10px; background: color-mix(in srgb, var(--hl) 45%, var(--card)); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+.nw { white-space: nowrap; }
+</style>
+<div class="wrap">
+<div class="kick">Year 9 · Rates · Charterhouse Almaty</div>
+<h1>Two graphs, one journey</h1>
+<p class="lead">The <b>gradient</b> (rise over run) of the top graph is the <b>value</b> of the bottom graph. Change the rates and the times and watch both graphs change together. Click a section to see the calculation.</p>
+<div class="presets" id="presets"></div>
+<div class="main">
+ <div class="card"><h2 id="t1"></h2><svg class="g" id="g1" viewBox="0 0 720 300"></svg><h2 id="t2"></h2><svg class="g" id="g2" viewBox="0 0 720 260"></svg>
+  <div class="tg"><button id="bHide">Hide the bottom graph (predict first)</button><button id="bArea">Show area under the bottom graph</button><button id="bAvg">Show the average rate (start → end of section)</button></div></div>
+ <div class="card"><h2>Section <span id="sn">A</span></h2>
+  <div class="calc"><div>rise = <b id="cRise"></b></div><div>run = <b id="cRun"></b></div><div class="big">gradient = <span class="fr"><span>rise</span><span>run</span></span> = <span id="cGrad"></span></div><div id="cMean" class="note"></div></div>
+  <div class="ctrls" id="ctrls"></div>
+  <div class="dms" id="dms"></div></div>
+</div></div>
+<script>
+const P = {
+ balloon: { name: '🎈 Hot-air balloon', t: 'min', y: 'm', yname: 'Height above ground (m)', rname: 'Vertical velocity (m per minute)', title1: 'Height–time', title2: 'Velocity–time',
+   rate: 'm per minute', rmin: -60, rmax: 60, rstep: 5, dmax: 12, segs: [[50, 4], [25, 6], [0, 6], [50, 2], [-50, 9], [0, 3]], floor: 0,
+   q: 'Does it make sense? The balloon should not go below the ground: keep the height ≥ 0.' },
+ lift: { name: '🛗 Lift in a tower', t: 's', y: 'm', yname: 'Height (m)', rname: 'Velocity (m/s)', title1: 'Height–time', title2: 'Velocity–time',
+   rate: 'm/s', rmin: -5, rmax: 5, rstep: .5, dmax: 30, segs: [[3, 20], [0, 10], [-2, 10], [0, 10], [4, 10]], floor: 0,
+   q: 'Does it make sense? Where the velocity is negative the lift goes down. Is the height after 60 s the same as the distance travelled?' },
+ download: { name: '🎮 Downloading a game', t: 'min', y: 'GB', yname: 'Downloaded (GB)', rname: 'Download speed (GB per minute)', title1: 'Amount–time', title2: 'Rate–time',
+   rate: 'GB per minute', rmin: 0, rmax: 3, rstep: .1, dmax: 20, segs: [[2, 5], [0.5, 10], [0, 3], [2.5, 6]], floor: 0,
+   q: 'Does it make sense? A download speed cannot be negative, so the amount never goes down. Where is the Wi-Fi slowest?' },
+ bath: { name: '🛁 Filling a bath', t: 'min', y: 'litres', yname: 'Water in the bath (litres)', rname: 'Rate of flow (litres per minute)', title1: 'Volume–time', title2: 'Rate–time',
+   rate: 'litres per minute', rmin: -20, rmax: 20, rstep: 1, dmax: 15, segs: [[12, 6], [6, 5], [0, 10], [-15, 4]], floor: 0,
+   q: 'Does it make sense? A negative rate means the plug is out and water is draining.' } };
+let key = 'balloon', S, sel = 0, hide = false, area = false, avg = false;
+const $ = id => document.getElementById(id), L = 'ABCDEFGH';
+const fmt = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-GB'); };
+function nice(span) { const raw = span / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function build() {
+  const c = P[key]; S = c.segs.map(s => s.slice()); sel = 0;
+  $('presets').innerHTML = Object.entries(P).map(([k, v]) => `<button data-k="${k}" class="${k === key ? 'on' : ''}">${v.name}</button>`).join('');
+  $('presets').querySelectorAll('button').forEach(b => b.onclick = () => { key = b.dataset.k; build(); });
+  $('t1').textContent = 'Graph 1 · ' + c.title1; $('t2').textContent = 'Graph 2 · ' + c.title2;
+  $('ctrls').innerHTML = S.map((s, i) => `<div class="row" data-i="${i}"><b class="n">${L[i]}</b>
+   <label><span>rate: <b id="rv${i}"></b></span><input type="range" min="${c.rmin}" max="${c.rmax}" step="${c.rstep}" value="${s[0]}" data-i="${i}" data-k="0" aria-label="rate of section ${L[i]}"></label>
+   <label><span>time: <b id="dv${i}"></b></span><input type="range" min="1" max="${c.dmax}" step="1" value="${s[1]}" data-i="${i}" data-k="1" aria-label="time of section ${L[i]}"></label></div>`).join('');
+  $('ctrls').querySelectorAll('input').forEach(inp => inp.oninput = () => { S[+inp.dataset.i][+inp.dataset.k] = +inp.value; sel = +inp.dataset.i; draw(); });
+  $('ctrls').querySelectorAll('.row').forEach(r => r.onclick = () => { sel = +r.dataset.i; draw(); });
+  $('dms').textContent = c.q; draw(); }
+function axes(svg, W, H, x0, x1, y0, y1, xs, ys, xl, yl, pad) {
+  const [L_, R_, T_, B_] = pad, X = x => L_ + (x - x0) / (x1 - x0) * (R_ - L_), Y = y => B_ - (y - y0) / (y1 - y0) * (B_ - T_);
+  let s = '';
+  for (let x = x0; x <= x1 + 1e-9; x += xs / 2) s += `<line x1="${X(x)}" y1="${T_}" x2="${X(x)}" y2="${B_}" stroke="var(${Math.abs(x / xs - Math.round(x / xs)) < 1e-9 ? '--grid2' : '--grid'})"/>`;
+  for (let y = y0; y <= y1 + 1e-9; y += ys / 2) s += `<line x1="${L_}" y1="${Y(y)}" x2="${R_}" y2="${Y(y)}" stroke="var(${Math.abs(y / ys - Math.round(y / ys)) < 1e-9 ? '--grid2' : '--grid'})"/>`;
+  const zy = y0 < 0 ? Y(0) : B_;
+  s += `<line x1="${L_}" y1="${zy}" x2="${R_ + 8}" y2="${zy}" stroke="var(--a)" stroke-width="2.2"/><line x1="${L_}" y1="${B_}" x2="${L_}" y2="${T_ - 6}" stroke="var(--a)" stroke-width="2.2"/>`;
+  for (let x = x0; x <= x1 + 1e-9; x += xs) s += `<text x="${X(x)}" y="${B_ + 20}" text-anchor="middle" font-size="14">${fmt(x)}</text>`;
+  for (let y = y0; y <= y1 + 1e-9; y += ys) s += `<text x="${L_ - 8}" y="${Y(y) + 5}" text-anchor="end" font-size="14">${fmt(y)}</text>`;
+  s += `<text x="${(L_ + R_) / 2}" y="${H - 4}" text-anchor="middle" font-size="15" font-weight="700">${xl}</text><text x="16" y="${(T_ + B_) / 2}" text-anchor="middle" font-size="15" font-weight="700" transform="rotate(-90 16 ${(T_ + B_) / 2})">${yl}</text>`;
+  return { s, X, Y }; }
+function draw() {
+  const c = P[key]; let t = 0, y = 0; const pts = [[0, 0]], seg = [];
+  S.forEach(([r, d]) => { const y1 = y + r * d; seg.push({ t0: t, t1: t + d, y0: y, y1, r, d }); t += d; y = y1; pts.push([t, y]); });
+  const T = t, Ta = seg[sel].t1, Ya = seg[sel].y1, ys = pts.map(p => p[1]), ymin = Math.min(0, ...ys), ymaxv = Math.max(...ys, 1);
+  const xs = nice(T), xMax = Math.ceil(T / xs) * xs, ys1 = nice(ymaxv - ymin), y0 = Math.floor(ymin / ys1) * ys1, y1 = Math.ceil(ymaxv / ys1) * ys1 + (ymaxv % ys1 === 0 ? ys1 : 0);
+  const unitT = c.t === 's' ? 'seconds' : 'minutes';
+  // graph 1
+  let A = axes($('g1'), 720, 300, 0, xMax, y0, y1, xs, ys1, `Time (${unitT})`, c.yname, [70, 700, 16, 256]);
+  let s1 = A.s;
+  seg.forEach((g, i) => { if (i === sel) s1 += `<rect x="${A.X(g.t0)}" y="16" width="${A.X(g.t1) - A.X(g.t0)}" height="240" fill="var(--hl)" opacity=".45"/>`; });
+  if (avg) s1 += `<line x1="${A.X(0)}" y1="${A.Y(0)}" x2="${A.X(Ta)}" y2="${A.Y(Ya)}" stroke="var(--ok)" stroke-width="3" stroke-dasharray="9 7"/>`;
+  s1 += `<polyline points="${pts.map(p => A.X(p[0]) + ',' + A.Y(p[1])).join(' ')}" fill="none" stroke="var(--a)" stroke-width="4" stroke-linejoin="round"/>`;
+  const g = seg[sel];
+  s1 += `<line x1="${A.X(g.t0)}" y1="${A.Y(g.y0)}" x2="${A.X(g.t1)}" y2="${A.Y(g.y0)}" stroke="#2E7CC4" stroke-width="3" stroke-dasharray="7 5"/><line x1="${A.X(g.t1)}" y1="${A.Y(g.y0)}" x2="${A.X(g.t1)}" y2="${A.Y(g.y1)}" stroke="var(--b)" stroke-width="3" stroke-dasharray="7 5"/>`;
+  seg.forEach((g, i) => { s1 += `<rect class="seg" data-i="${i}" x="${A.X(g.t0)}" y="16" width="${A.X(g.t1) - A.X(g.t0)}" height="240" fill="transparent"/><text x="${(A.X(g.t0) + A.X(g.t1)) / 2}" y="34" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--b)">${L[i]}</text>`; });
+  $('g1').innerHTML = s1;
+  // graph 2
+  const rmax = Math.max(...S.map(s => Math.abs(s[0])), c.rmax / 3), rs = nice(2 * rmax), rlo = c.rmin < 0 || S.some(s => s[0] < 0) ? -Math.ceil(rmax / rs) * rs : 0, rhi = Math.ceil(rmax / rs) * rs;
+  let B = axes($('g2'), 720, 260, 0, xMax, rlo, rhi, xs, rs, `Time (${unitT})`, c.rname, [70, 700, 14, 216]);
+  let s2 = B.s;
+  if (!hide) {
+    seg.forEach((g, i) => { if (i === sel) s2 += `<rect x="${B.X(g.t0)}" y="14" width="${B.X(g.t1) - B.X(g.t0)}" height="202" fill="var(--hl)" opacity=".45"/>`;
+      if (area && i === sel) s2 += `<rect x="${B.X(g.t0)}" y="${Math.min(B.Y(0), B.Y(g.r))}" width="${B.X(g.t1) - B.X(g.t0)}" height="${Math.abs(B.Y(g.r) - B.Y(0))}" fill="var(--b)" opacity=".22"/>`; });
+    if (avg) s2 += `<line x1="${B.X(0)}" y1="${B.Y(Ya / Ta)}" x2="${B.X(Ta)}" y2="${B.Y(Ya / Ta)}" stroke="var(--ok)" stroke-width="3" stroke-dasharray="9 7"/>`;
+    seg.forEach(g => { s2 += `<line x1="${B.X(g.t0)}" y1="${B.Y(g.r)}" x2="${B.X(g.t1)}" y2="${B.Y(g.r)}" stroke="var(--b)" stroke-width="4.5" stroke-linecap="round"/>`; });
+    seg.forEach((g, i) => { s2 += `<rect class="seg" data-i="${i}" x="${B.X(g.t0)}" y="14" width="${B.X(g.t1) - B.X(g.t0)}" height="202" fill="transparent"/>`; });
+  } else s2 += `<text x="385" y="120" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--muted)">Predict: sketch this graph on your whiteboard first</text>`;
+  $('g2').innerHTML = s2;
+  document.querySelectorAll('.seg').forEach(r => r.onclick = () => { sel = +r.dataset.i; draw(); });
+  // panel
+  $('sn').textContent = L[sel];
+  $('cRise').innerHTML = `<span class="nw">${fmt(g.y1 - g.y0)} ${c.y}</span>`; $('cRun').innerHTML = `<span class="nw">${fmt(g.d)} ${c.t === 's' ? 's' : 'min'}</span>`;
+  $('cGrad').innerHTML = `<span class="fr"><span class="nw">${fmt(g.y1 - g.y0)} ${c.y}</span><span class="nw">${fmt(g.d)} ${c.t === 's' ? 's' : 'min'}</span></span> = <b class="nw" style="color:var(--b)">${fmt(g.r)} ${c.rate}</b>`;
+  let m = area ? `Area of section ${L[sel]} under Graph 2 = ${fmt(g.r)} × ${fmt(g.d)} = <b class="nw">${fmt(g.r * g.d)} ${c.y}</b> = the rise on Graph 1.` : '';
+  if (avg) m += (m ? '<br>' : '') + `Average rate from the start to the end of ${L[sel]} = <span class="fr"><span class="nw">${fmt(Ya)} ${c.y}</span><span class="nw">${fmt(Ta)} ${c.t === 's' ? 's' : 'min'}</span></span> = <b class="nw">${fmt(Ya / Ta)} ${c.rate}</b> (green dashed lines). Is it the mean of the rates? Check!`;
+  $('cMean').innerHTML = m;
+  S.forEach((s, i) => { $('rv' + i).textContent = fmt(s[0]) + ' ' + c.rate; $('dv' + i).textContent = fmt(s[1]) + ' ' + (c.t === 's' ? 's' : 'min'); });
+  document.querySelectorAll('.row').forEach(r => r.classList.toggle('on', +r.dataset.i === sel));
+  $('bHide').classList.toggle('on', hide); $('bArea').classList.toggle('on', area); $('bAvg').classList.toggle('on', avg);
+  const under = c.floor !== undefined && pts.some(p => p[1] < c.floor - 1e-9);
+  $('dms').innerHTML = (under ? '<b style="color:var(--b)">Does it make sense? The graph goes below 0 — that cannot happen here. Change a rate or a time.</b>' : c.q);
+}
+$('bHide').onclick = () => { hide = !hide; draw(); }; $('bArea').onclick = () => { area = !area; draw(); }; $('bAvg').onclick = () => { avg = !avg; draw(); };
+build();
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+"Blooket
+Import Template",,,,,,,
+Question #,Question Text,Answer 1,Answer 2,"Answer 3
+(Optional)","Answer 4
+(Optional)","Time Limit (sec)
+(Max: 300 seconds)","Correct Answer(s)
+(Only include Answer #)"
+1,A jacket costs £60 before VAT. VAT is 20%. What is the price with VAT?,£70,£72,£62,£80,30,2
+2,Why was the maths book sad? 📕,It had too many problems,It was out of date,Nobody read it,It lost its cover,20,1
+3,A phone costs £96 including 20% VAT. What was the price before VAT?,£84,£115.20,£76.80,£80,45,4
+4,A shop buys a toy for £40 and sells it for £50. What is the markup?,50%,20%,10%,25%,30,4
+5,"Same toy: bought for £40, sold for £50. What is the margin?",10%,25%,80%,20%,30,4
+6,Why is 6 afraid of 7? 😱,Because 7 is prime,Because 7 is bigger,Because 7 8 9,Because 7 is odd,20,3
+7,"If £1 = 650 tenge, how many tenge is £20?",13 000 ₸,6 500 ₸,32.5 ₸,1 300 ₸,30,1
+8,£500 is saved at 4% simple interest for 3 years. How much interest?,£20,£62.43,£60,£560,30,3
+9,Aidana earns £12 per hour. She works 7.5 hours. How much does she earn?,£90,£84,£19.50,£87.50,30,1
+10,What is a bird's favourite type of maths? 🦉,Owl-gebra,Tweet-onometry,Nest-istics,Feather-metry,20,1
+11,4 pens cost 600 ₸. How much do 10 pens cost?,1 500 ₸,2 400 ₸,6 000 ₸,1 000 ₸,30,1
+12,Which equation shows direct proportion?,y = 3x,y = 3/x,y = x + 3,y = x²,20,1
+13,5 miles ≈ 8 km. About how many km is 40 miles?,64 km,320 km,48 km,25 km,30,1
+14,Why should you never argue with a 90° angle? 📐,It is too sharp,It never bends,It is too acute,It is always right,20,4
+15,6 workers paint a house in 10 days. How long do 4 workers take?,6.7 days,12 days,15 days,8 days,30,3
+16,y is inversely proportional to x. y = 5 when x = 4. Find k in y = k/x.,1.25,9,0.8,20,30,4
+17,What does an inverse proportion graph look like?,A curve that gets closer to the axes,A U-shape,A straight line going down,"A straight line through (0, 0)",20,1
+18,What did the triangle say to the circle? 🔺⚪,You're pointless,You're a bit obtuse,You're so square,Stop going round,20,1
+19,Share 360 ₸ in the ratio 5 : 4. What is the bigger share?,40 ₸,160 ₸,200 ₸,225 ₸,30,3
+20,Boys : girls = 3 : 5. There are 15 boys. How many girls are there?,23,25,9,40,30,2
+21,Two shares are in the ratio 2 : 7. The difference is 35. What is the total?,315,63,35,45,45,2
+22,Simplify 20 : 30 : 40,4 : 6 : 8,2 : 3 : 4,2 : 3 : 5,1 : 2 : 3,20,2
+23,Why did the student do multiplication on the floor? 🪑,The desk was broken,It was a floor function,Floors are flat,The teacher said: no tables!,20,4
+24,"Ali : Ben money = 3 : 2. Ali gives Ben £10, now they have the same. How much did Ali have at the start?",£40,£60,£30,£50,60,2
+25,Solve: x : 12 = 5 : 3,x = 36,x = 20,x = 15,x = 7.2,30,2
+26,1.25 hours = ?,1 h 25 min,1 h 15 min,1 h 52 min,1 h 2.5 min,20,2
+27,What did 0 say to 8? 0️⃣8️⃣,Let's divide,Stop showing off,Nice belt!,You look tired,20,3
+28,40 minutes = ? hours,0.4 h,2/3 h,0.6 h,4/10 h,20,2
+29,A bus travels 9 km in 20 minutes. What is its speed?,45 km/h,18 km/h,27 km/h,0.45 km/h,30,3
+30,A car travels 150 km at 60 km/h. How long does it take?,2 h 50 min,2 h 30 min,9 000 h,2.5 min,30,2
+31,How many seconds are there in a year? (it's a riddle 😉),365,60,31 536 000,"12: January 2nd, February 2nd…",30,4
+32,A train leaves at 14:45. The journey takes 2 h 30 min. When does it arrive?,17:45,16:15,16:75,17:15,30,4
+33,"On a distance–time graph, a horizontal line means…",Speeding up,Not moving,Going back,Constant speed,20,2
+34,"On a distance–time graph, a steeper line means…",Faster,Stopped,Slower,Going back,20,1
+35,A cheetah runs at 30 m/s. A car drives at 100 km/h. Who is faster? 🐆🚗,You can't tell,The same speed,The car,The cheetah (108 km/h),45,4
+36,"On a speed–time graph, the area under the graph gives…",The distance,The speed,The acceleration,The time,20,1
+37,"On a speed–time graph, the gradient gives…",The distance,The average speed,The acceleration,The time,20,3
+38,A container is narrow at the bottom and wide at the top. Water flows in at a constant rate. The height rises…,At a constant rate,"Quickly first, then slowly",Then falls,"Slowly first, then quickly",30,2
+39,How do you keep warm in a cold room? 🥶,Stand in the corner: it's 90 degrees,Divide the cold by zero,Square your shoulders,Count to infinity,20,1
+40,A 12 000 cm³ tank fills at 500 cm³ per minute. How long does it take?,6 minutes,240 minutes,24 minutes,2.4 minutes,30,3
+41,A ring has mass 36 g and volume 3 cm³. What is its density?,0.08 g/cm³,39 g/cm³,108 g/cm³,12 g/cm³,30,4
+42,A force of 108 N acts on 4.5 m². Pressure = force ÷ area. Find the pressure.,486 N/m²,0.04 N/m²,24 N/m²,112.5 N/m²,30,3
+43,A sloth moves at about 0.25 km/h. How long does it take to go 1 km? 🦥,25 minutes,40 hours,4 hours,15 minutes,30,3
+44,Convert 72 km/h into m/s.,1.2 m/s,259.2 m/s,20 m/s,72 000 m/s,30,3
+45,Convert 8.4 g/cm³ into kg/m³.,0.0084 kg/m³,8 400 kg/m³,84 000 kg/m³,840 kg/m³,45,2
+46,Minnie runs 25% faster. By what percentage does her time decrease?,75%,125%,20%,25%,45,3
+47,What do you get if you divide the circumference of a pumpkin by its diameter? 🎃,A seed number,Orange juice,Pumpkin pi,A squash root,20,3
+48,"100 miles at 40 mph, then 60 miles at 20 mph. What is the average speed?",About 35 mph,30 mph,60 mph,About 29 mph,60,4

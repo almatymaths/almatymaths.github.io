@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed, Distance and Time Race</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a school sports day — loud, cheerful, readable from the back row on a projector.
+   IDEA: an athletics track seen from the stands; one lane per pupil, the finish line is task 12.
+   PICTURE: the track itself, lanes full width, runners with numbered bibs that sprint when given a point.
+   COLOUR and TYPE: tartan red track, white lane paint, grass green infield, navy ink; Saira Condensed scoreboard lettering + Nunito Sans.
+   LAYOUT: small title bar, then the track fills the screen; controls sit at the end of each lane. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0e1a14);--ink:light-dark(#0a2240,#eef3ee);--muted:light-dark(#4d5b66,#a9b8ad);
+  --track:#c8452f;--track2:#b73d29;--grass:light-dark(#3f9b4a,#245c2c);--line:#fff;--panel:light-dark(#ffffff,#16261c);--rw:64px;--lh:68px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(2vw,12px) 10px}
+h1{font:800 clamp(28px,3.4vw,44px)/1.05 "Saira Condensed",sans-serif;margin:0;letter-spacing:.01em;flex:1 1 auto}
+h1 .title{display:block;width:100%;font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dashed transparent;padding:0;margin:0;border-radius:0}
+h1 .title:hover{border-bottom-color:var(--muted)}
+h1 .title:focus{outline:none;border-bottom-color:#f2b705}
+h1 small{display:block;font:600 16px/1.3 "Nunito Sans",sans-serif;color:var(--muted);letter-spacing:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:700 16px "Nunito Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+button:hover{filter:brightness(.95)}
+label.fin{display:flex;align-items:center;gap:6px;font-weight:700}
+label.fin input{width:64px;min-height:44px;font:700 16px "Nunito Sans";text-align:center;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink)}
+.stadium{background:var(--grass);padding:14px max(2vw,12px) 18px}
+.scale,.lane{display:grid;grid-template-columns:clamp(120px,15vw,190px) minmax(0,1fr) 112px;gap:10px;align-items:center}
+.scale{height:30px;color:#fff;font:800 18px "Saira Condensed"}
+.ticks{position:relative;height:100%}
+.ticks span{position:absolute;transform:translateX(-50%);top:4px}
+.ticks span.m{color:#ffe27a}
+.track{background:repeating-linear-gradient(90deg,var(--track) 0 40px,var(--track2) 40px 80px);border-top:3px solid var(--line);border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.lane{height:var(--lh);border-bottom:3px solid var(--line)}
+.name{display:flex;align-items:center;gap:8px;padding-left:8px;color:#fff;font:800 20px "Saira Condensed"}
+.name .num{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#c8452f;display:grid;place-items:center;font-size:18px}
+.name input{flex:1;min-height:40px;font:800 21px "Saira Condensed";color:#fff;background:transparent;border:0;border-bottom:2px dashed rgba(255,255,255,.5);padding:0 2px}
+.name input::placeholder{color:rgba(255,255,255,.6)}
+.run{position:relative;height:100%}
+.mark{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed rgba(255,255,255,.75)}
+.mark.finish{border-left:0;width:14px;margin-left:-7px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/14px 14px}
+.runner{position:absolute;bottom:2px;width:var(--rw);height:calc(var(--lh) - 6px);transition:left .9s cubic-bezier(.3,.7,.3,1)}
+.runner svg{width:100%;height:100%;overflow:visible}
+.runner .leg,.runner .arm{transform-box:fill-box;transform-origin:top center}
+.runner.go .legA,.runner.go .armB{animation:swing .22s ease-in-out infinite alternate}
+.runner.go .legB,.runner.go .armA{animation:swing .22s ease-in-out infinite alternate-reverse}
+.runner.go .body{animation:bob .22s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.runner .place{position:absolute;right:-6px;top:-4px;font:800 15px "Saira Condensed";background:#f2b705;color:#0a2240;border-radius:12px;padding:1px 7px;display:none}
+.runner.done .place{display:block}
+.ctrl{display:flex;align-items:center;gap:6px;justify-content:flex-end;padding-right:6px}
+.ctrl .score{font:800 28px "Saira Condensed";color:#fff;width:34px;text-align:center}
+.ctrl button{width:40px;min-height:40px;padding:0;border:0;font-size:24px;line-height:1}
+.ctrl .plus{background:#fff;color:#1e7b34}
+.ctrl .minus{background:rgba(255,255,255,.25);color:#fff;font-size:20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px max(2vw,12px) 18px;color:var(--muted);font-size:15px}
+.foot b{color:var(--ink)}
+.podium{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 max(2vw,12px) 6px;min-height:8px}
+.podium .p{background:var(--panel);border:2px solid var(--ink);border-radius:12px;padding:4px 12px;font:800 20px "Saira Condensed"}
+.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,34,64,.55);z-index:10}
+.overlay.on{display:grid}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:28px 36px;text-align:center;max-width:min(560px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card h2{font:800 clamp(36px,6vw,64px)/1 "Saira Condensed";margin:8px 0 6px}
+.card p{margin:6px 0 18px;font-size:18px}
+.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:11}
+@media(max-width:700px){:root{--rw:40px;--lh:58px}.scale,.lane{grid-template-columns:78px minmax(0,1fr) 74px}.name{padding-left:4px}.name .num{display:none}.name input{font-size:17px}.ctrl{gap:3px;padding-right:3px}.ctrl .score{font-size:20px;width:22px}.ctrl button{width:32px;min-height:36px}.ctrl .minus{display:none}.ticks span:not(.m):not(:first-child):not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){.runner{transition:none}.runner.go *{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><input id="title" class="title" maxlength="40" value="Speed, Distance and Time Race" aria-label="Race name (click to change)" title="Click to change the race name"><small>Rates · speed, distance and time · distance–time graphs. One correct task = one step forward.</small></h1>
+  <div class="tools">
+    <label class="fin">Finish at <input id="finish" type="number" min="3" max="30" value="12"></label>
+    <button id="undo" title="Undo the last change (Ctrl+Z)">Undo</button>
+    <button id="full">Full screen</button>
+    <button id="reset">New race</button>
+  </div>
+</header>
+<div class="podium" id="podium" aria-live="polite"></div>
+<main class="stadium">
+  <div class="scale"><div></div><div class="ticks" id="ticks"></div><div></div></div>
+  <div class="track" id="track"></div>
+</main>
+<div class="foot">
+  <span><b>Keys 1–8</b> add a point to that lane</span>
+  <span><b>Shift + 1–8</b> take a point away</span>
+  <span><b>Ctrl + Z</b> undo</span>
+  <span>Click the title or a name to change it. Everything stays on this computer.</span>
+</div>
+<div class="overlay" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="card">
+    <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><path d="M25 12h40v18a20 20 0 0 1-40 0z" fill="#f2b705"/><path d="M25 18H12a14 14 0 0 0 15 18M65 18h13a14 14 0 0 1-15 18" fill="none" stroke="#f2b705" stroke-width="6"/><rect x="40" y="48" width="10" height="16" fill="#d79c00"/><rect x="28" y="64" width="34" height="10" rx="3" fill="#0a2240"/><path d="M45 20l3 6 6 .8-4.5 4.3 1 6.2L45 34.4l-5.5 2.9 1-6.2-4.5-4.3 6-.8z" fill="#fff"/></svg>
+    <h2 id="winTitle">Winner!</h2>
+    <p id="winText"></p>
+    <div class="row"><button id="keep">Keep racing for 2nd and 3rd</button></div>
+  </div>
+</div>
+<div class="overlay" id="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+  <div class="card">
+    <h2 id="askTitle" style="font-size:40px">Start a new race?</h2>
+    <p>All scores go back to 0. Names are kept.</p>
+    <div class="row"><button id="yes">Yes, new race</button><button id="no">Cancel</button></div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+<script>
+{
+const N = 8, KEY = 'sdt-race-v1';
+const COLORS = ['#1f6feb','#f2b705','#8e44ad','#16a085','#e67e22','#0a2240','#d6336c','#2ecc71'];
+const NAMES = ["Runner 1", "Runner 2", "Runner 3", "Runner 4", "Runner 5", "Runner 6", "Runner 7", "Runner 8"];
+let S = { title: 'Speed, Distance and Time Race', finish: 12, names: NAMES.slice(), scores: Array(N).fill(0), order: [], shownWin: false };
+const hist = [];
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.scores && v.scores.length === N) S = Object.assign(S, v); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const track = $('track'), ticks = $('ticks');
+
+const runnerSVG = (c, n) => `<svg viewBox="0 0 64 64" aria-hidden="true">
+  <ellipse cx="32" cy="61" rx="16" ry="3" fill="rgba(0,0,0,.25)"/>
+  <g class="arm armB"><rect x="28" y="22" width="5" height="17" rx="2.5" fill="#c98a5a"/></g>
+  <g class="leg legB"><rect x="27" y="38" width="6" height="21" rx="3" fill="#0a2240"/></g>
+  <g class="body"><rect x="22" y="18" width="20" height="23" rx="7" fill="${c}"/>
+    <rect x="25" y="23" width="14" height="11" rx="2" fill="#fff"/><text x="32" y="32" font-size="10" font-weight="800" text-anchor="middle" fill="#0a2240" font-family="Saira Condensed, sans-serif">${n}</text>
+    <circle cx="35" cy="11" r="8" fill="#c98a5a"/><path d="M27 9a8 8 0 0 1 16-1c-4-2-9-2-16 1z" fill="#2b1d14"/></g>
+  <g class="leg legA"><rect x="31" y="38" width="6" height="21" rx="3" fill="#13305a"/></g>
+  <g class="arm armA"><rect x="31" y="22" width="5" height="17" rx="2.5" fill="#d9996a"/></g>
+</svg>`;
+
+track.innerHTML = Array.from({ length: N }, (_, i) => `
+  <div class="lane" id="lane${i}">
+    <div class="name"><span class="num">${i + 1}</span><input id="nm${i}" maxlength="16" placeholder="Pupil ${i + 1}" aria-label="Name in lane ${i + 1}"></div>
+    <div class="run" id="run${i}"><div class="runner" id="r${i}" style="--c:${COLORS[i]}">${runnerSVG(COLORS[i], i + 1)}<span class="place" id="pl${i}"></span></div></div>
+    <div class="ctrl"><button class="minus" data-i="${i}" data-d="-1" aria-label="Take a point from lane ${i + 1}">−</button><span class="score" id="sc${i}">0</span><button class="plus" data-i="${i}" data-d="1" aria-label="Add a point to lane ${i + 1}">+</button></div>
+  </div>`).join('');
+
+const label = (i) => (S.names[i] || '').trim() || `Pupil ${i + 1}`;
+const ord = (k) => ['1st', '2nd', '3rd'][k] || `${k + 1}th`;
+const xOf = (v) => `calc(${v / S.finish} * (100% - var(--rw)))`;
+
+function drawMarks() {
+  const f = S.finish;
+  const lap = f % 4 === 0 ? 4 : (f % 3 === 0 ? f / 3 : 0);
+  const ms = lap ? Array.from({ length: f / lap - 1 }, (_, k) => (k + 1) * lap) : [];
+  ticks.innerHTML = Array.from({ length: f + 1 }, (_, v) =>
+    `<span class="${ms.includes(v) ? 'm' : ''}" style="left:calc(var(--rw) / 2 + ${v / f} * (100% - var(--rw)))">${v}</span>`).join('');
+  for (let i = 0; i < N; i++) {
+    const run = $('run' + i);
+    run.querySelectorAll('.mark').forEach((m) => m.remove());
+    const add = (v, cls) => { const m = document.createElement('div'); m.className = 'mark ' + cls; m.style.left = `calc(var(--rw) / 2 + ${v / f} * (100% - var(--rw)))`; run.prepend(m); };
+    ms.forEach((v) => add(v, ''));
+    add(f, 'finish');
+  }
+  const lbl = ['Lap 1 done', 'Lap 2 done', 'Lap 3 done', 'Lap 4 done', 'Lap 5 done', 'Lap 6 done', 'Lap 7 done'];
+  ms.forEach((v, k) => { const s = ticks.children[v]; if (s) s.title = lbl[k]; });
+}
+
+function render(moved) {
+  $('finish').value = S.finish;
+  const ti = $('title'), tt = (S.title || '').trim() || 'Race';
+  if (document.activeElement !== ti) ti.value = S.title || '';
+  document.title = tt;
+  S.order = S.order.filter((i) => S.scores[i] >= S.finish);
+  for (let i = 0; i < N; i++) {
+    const r = $('r' + i);
+    r.style.left = xOf(Math.min(S.scores[i], S.finish));
+    $('sc' + i).textContent = S.scores[i];
+    if (document.activeElement !== $('nm' + i)) $('nm' + i).value = S.names[i];
+    const k = S.order.indexOf(i);
+    r.classList.toggle('done', k >= 0);
+    $('pl' + i).textContent = k >= 0 ? ord(k) : '';
+  }
+  if (moved != null) {
+    const r = $('r' + moved);
+    r.classList.add('go'); clearTimeout(r._t); r._t = setTimeout(() => r.classList.remove('go'), 950);
+  }
+  $('podium').innerHTML = S.order.slice(0, 3).map((i, k) => `<span class="p">${ord(k)}: ${esc(label(i))}</span>`).join('');
+  save();
+}
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function change(i, d) {
+  const before = JSON.stringify(S);
+  const v = Math.max(0, Math.min(S.finish, S.scores[i] + d));
+  if (v === S.scores[i]) return;
+  hist.push(before); if (hist.length > 50) hist.shift();
+  S.scores[i] = v;
+  if (v >= S.finish && !S.order.includes(i)) S.order.push(i);
+  render(d > 0 ? i : null);
+  if (d > 0 && v >= S.finish && S.order.length === 1 && !S.shownWin) {
+    S.shownWin = true; save();
+    setTimeout(() => { $('winText').textContent = `${label(i)} crossed the finish line first!`; $('win').classList.add('on'); confetti(); $('keep').focus(); }, 900);
+  }
+}
+
+track.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) change(+b.dataset.i, +b.dataset.d); });
+track.addEventListener('input', (e) => { if (e.target.id && e.target.id.startsWith('nm')) { S.names[+e.target.id.slice(2)] = e.target.value; save(); } });
+track.addEventListener('change', () => render());
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
+  const m = /^Digit([1-8])$/.exec(e.code);
+  if (m && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); change(+m[1] - 1, e.shiftKey ? -1 : 1); }
+  if (e.key === 'Escape') { $('win').classList.remove('on'); $('ask').classList.remove('on'); }
+});
+function undo() { const p = hist.pop(); if (!p) return; S = JSON.parse(p); drawMarks(); render(); }
+$('undo').onclick = undo;
+$('finish').addEventListener('change', (e) => {
+  const v = Math.max(3, Math.min(30, Math.round(+e.target.value || 12)));
+  hist.push(JSON.stringify(S)); S.finish = v;
+  S.scores = S.scores.map((s) => Math.min(s, v));
+  S.order = S.order.filter((i) => S.scores[i] >= v);
+  for (let i = 0; i < N; i++) if (S.scores[i] >= v && !S.order.includes(i)) S.order.push(i);
+  drawMarks(); render();
+});
+$('reset').onclick = () => { $('ask').classList.add('on'); $('no').focus(); };
+$('no').onclick = () => $('ask').classList.remove('on');
+$('yes').onclick = () => { hist.push(JSON.stringify(S)); S.scores = Array(N).fill(0); S.order = []; S.shownWin = false; $('ask').classList.remove('on'); render(); };
+$('keep').onclick = () => $('win').classList.remove('on');
+$('full').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (e) { $('full').textContent = 'Full screen not allowed here'; } };
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('confetti'), cx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const P = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.5, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 3.5, r: Math.random() * 6.3, c: COLORS[(Math.random() * COLORS.length) | 0], s: 6 + Math.random() * 6 }));
+  let t = 0;
+  (function tick() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    P.forEach((p) => { p.x += p.vx; p.y += p.vy; p.r += 0.12; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+    if (++t < 260) requestAnimationFrame(tick); else cx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+$('title').addEventListener('input', (e) => { S.title = e.target.value; document.title = S.title.trim() || 'Race'; save(); });
+$('title').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+$('title').addEventListener('change', () => render());
+drawMarks(); render();
+}
+</script>
+</body>
+</html>
