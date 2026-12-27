@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IGCSE Mathematics · Almaty Maths</title>
-<meta name="description" content="Notes, worked examples and practice for the IGCSE Mathematics course.">
+<meta name="description" content="Lessons, worksheets, answers and interactive practice for IGCSE Mathematics, organised by unit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,23 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translate
 .card.soon{background:var(--soft);border-style:dashed}
 .card.soon .tag{background:transparent;border:1px solid var(--line);color:var(--muted)}
 footer{color:var(--muted);font-size:13px;padding:48px 0 32px;border-top:1px solid var(--line);margin-top:48px}
+
+.unit-code{font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.count{font-size:13px;color:var(--muted)}
+.lesson{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 14px;background:var(--paper)}
+.lesson h3{font:600 17px/1.3 var(--display);margin:0 0 4px}
+.lesson p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.res a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;background:var(--soft);transition:border-color .15s,background .15s}
+.res a:hover,.res a:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+.res a i{font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--paper);flex:none}
+.res a.k-answers i,.res a.k-exit i{background:var(--muted)}
+.res a.k-teacher i{background:transparent;border:1px solid var(--muted);color:var(--muted)}
+.res small{color:var(--muted);font-size:11.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--paper)}
+.legend i.g{background:var(--muted)}
 </style>
 </head>
 <body>
@@ -42,9 +59,54 @@ footer{color:var(--muted);font-size:13px;padding:48px 0 32px;border-top:1px soli
   <header class="hero">
     <p class="eyebrow">IGCSE · Mathematics</p>
     <h1>IGCSE Mathematics</h1>
-    <p class="lede">Notes, worked examples and practice for the IGCSE Mathematics course.</p>
+    <p class="lede">Lessons, printable worksheets with answers, and interactive practice, organised by unit.</p>
   </header>
-  <h2>Resources</h2>
+  <h2>Year 9 · Autumn term 2026–27</h2>
+  <div class="grid">
+    <a class="card" href="year-9/u1-number/">
+      <span class="tag">Unit 1</span>
+      <h3>Number: surds</h3>
+      <p>Introduction to surds: simplifying, multiplying and rationalising.</p>
+      <span class="count">1 lesson · 3 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+    <a class="card" href="year-9/u3-percentages/">
+      <span class="tag">Unit 3</span>
+      <h3>Percentages</h3>
+      <p>Percentages by proportion, percentage swaps, repeated change, simple and compound interest.</p>
+      <span class="count">5 lessons · 11 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+    <a class="card" href="year-9/u4-maths-and-money/">
+      <span class="tag">Unit 4</span>
+      <h3>Maths and money</h3>
+      <p>Bank accounts, bills, VAT, running a business, pay, budgeting, borrowing and spending overseas, with real Kazakhstan and UK data.</p>
+      <span class="count">11 lessons · 35 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+    <a class="card" href="year-9/u5-proportion-and-ratio/">
+      <span class="tag">Unit 5</span>
+      <h3>Direct and inverse proportion · Ratio</h3>
+      <p>Direct proportion, conversion graphs, inverse proportion, sharing in a ratio, ratio and algebra.</p>
+      <span class="count">10 lessons · 50 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+    <a class="card" href="year-9/u6-rates/">
+      <span class="tag">Unit 6</span>
+      <h3>Rates</h3>
+      <p>Speed, distance and time, distance–time and speed–time graphs, real-life graphs, gradient as a rate of change, density and compound units.</p>
+      <span class="count">7 lessons · 34 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+    <a class="card" href="year-9/reviews/">
+      <span class="tag">Reviews</span>
+      <h3>Block test reviews</h3>
+      <p>Review lessons and games after each block test.</p>
+      <span class="count">2 lessons · 4 resources</span>
+      <span class="go">Open unit →</span>
+    </a>
+  </div>
+  <h2>Coming soon</h2>
   <div class="grid">
     <div class="card soon">
       <span class="tag">Coming soon</span>
@@ -53,13 +115,8 @@ footer{color:var(--muted);font-size:13px;padding:48px 0 32px;border-top:1px soli
     </div>
     <div class="card soon">
       <span class="tag">Coming soon</span>
-      <h3>Practice worksheets</h3>
-      <p>Printable worksheets with separate answer sheets.</p>
-    </div>
-    <div class="card soon">
-      <span class="tag">Coming soon</span>
-      <h3>Interactive practice</h3>
-      <p>Self-checking questions you can do online.</p>
+      <h3>More year groups</h3>
+      <p>Lessons and practice for other IGCSE year groups.</p>
     </div>
   </div>
   <footer>Almaty Maths · Mathematics resources for students.</footer>
