@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Block Test 1 Jeopardy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a classroom game-show board — 7 category columns over a team score rail; questions open as a full-screen card. Single deliberate dark look (projector). */
+:root {
+  --night: #071A33;      /* page ground */
+  --board: #0E2A54;      /* tiles */
+  --board-hi: #17407A;   /* hovered tile */
+  --line: #24508F;       /* tile edges */
+  --gold: #E8C24A;       /* values, accents */
+  --paper: #F5F1E6;      /* main text */
+  --muted: #9FB0C8;      /* secondary text */
+  --ok: #3BB273;
+  --bad: #E5484D;
+  --played: #0A1F3D;
+  --f-display: "Alfa Slab One", "Rockwell", "Georgia", serif;
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--night); color: var(--paper); font-family: var(--f-ui); font-size: 16px; }
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; gap: 12px; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { flex: 1; min-width: 0; }
+.brand h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: .02em; color: var(--gold); line-height: 1.1; }
+.brand div { color: var(--muted); font-size: .95rem; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.tbtn { background: transparent; border: 1.5px solid var(--line); color: var(--paper); border-radius: 8px; padding: 7px 12px; font-weight: 600; font-size: .92rem; }
+.tbtn:hover { border-color: var(--gold); }
+.tbtn.final { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.tbtn.warn { border-color: var(--bad); color: var(--bad); }
+
+.boardwrap { overflow-x: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.board { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 8px; min-width: 900px; grid-template-rows: auto repeat(5, minmax(64px, 1fr)); }
+.chead { background: var(--board); border: 2px solid var(--line); border-radius: 8px; padding: 10px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 86px; }
+.chead b { font-family: var(--f-display); font-weight: 400; font-size: clamp(.95rem, 1.25vw, 1.25rem); line-height: 1.1; text-wrap: balance; color: var(--paper); letter-spacing: .01em; }
+.chead span { font-size: .78rem; color: var(--muted); line-height: 1.2; }
+.tile { background: var(--board); border: 2px solid var(--line); border-radius: 8px; font-family: var(--f-display); font-size: clamp(1.6rem, 3vw, 2.8rem); color: var(--gold); text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: background .15s, transform .15s; }
+.tile:hover { background: var(--board-hi); transform: translateY(-2px); }
+.tile.played { background: var(--played); color: #3A4E6E; text-shadow: none; border-color: #16294A; }
+@media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none; } }
+
+.teams { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.team { flex: 1 1 170px; min-width: 0; background: var(--board); border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.team input { background: transparent; border: 0; border-bottom: 1px dashed var(--line); padding: 2px 0; font-weight: 700; font-size: 1.05rem; min-width: 0; width: 100%; }
+.team .rm { background: none; border: 0; color: var(--muted); font-size: 1.1rem; padding: 0 4px; }
+.team .rm:hover { color: var(--bad); }
+.team .sc { font-family: var(--f-display); font-size: 1.9rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.team .sc.neg { color: var(--bad); }
+.team .pm { display: flex; gap: 4px; }
+.team .pm button { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 2px 8px; font-weight: 700; font-size: .85rem; }
+.team .pm button:hover { border-color: var(--gold); }
+.addteam { flex: 0 0 auto; background: transparent; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-weight: 700; padding: 8px 14px; }
+.addteam:hover { color: var(--paper); border-color: var(--gold); }
+
+/* ---------- question screen ---------- */
+.qs { position: fixed; inset: 0; z-index: 20; background: radial-gradient(ellipse at 50% 30%, #12366B 0%, var(--night) 70%); display: flex; flex-direction: column; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); gap: 10px; }
+.qbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.qcat { flex: 1; min-width: 0; font-family: var(--f-display); font-size: clamp(1rem, 1.8vw, 1.5rem); color: var(--gold); }
+.qcat small { font-family: var(--f-ui); color: var(--muted); font-size: .9rem; margin-left: 8px; }
+.timer { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 3.4rem); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; color: var(--paper); line-height: 1; }
+.timer.low { color: var(--bad); }
+.timer.up { font-size: clamp(1.4rem, 2.6vw, 2.4rem); color: var(--bad); }
+.timer.paused { opacity: .55; }
+.tctl { display: flex; gap: 6px; }
+.qbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.qtext { font-family: var(--f-math); font-size: clamp(1.5rem, 3.1vw, 3rem); line-height: 1.32; text-wrap: balance; max-width: 1400px; margin: 0 auto; width: 100%; }
+.qtext ol { margin: .2em 0 0; padding-left: 1.6em; }
+.qtext .hint { font-family: var(--f-ui); font-size: .55em; color: var(--muted); }
+.dg { display: block; max-width: 100%; width: min(1000px, 100%); height: auto; margin: .35em auto 0; max-height: 32vh; }
+.tb { border-collapse: collapse; margin: .4em auto 0; font-family: var(--f-ui); font-size: .62em; }
+.tb th, .tb td { border: 2px solid var(--line); padding: .25em .8em; text-align: left; }
+.tb th { color: var(--gold); }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .9em; line-height: 1.05; margin: 0 .12em; }
+.fr > span:first-child { border-bottom: .07em solid currentColor; padding: 0 .15em; }
+.fr > span:last-child { padding: 0 .15em; }
+sup { font-size: .62em; vertical-align: .55em; line-height: 0; }
+.ans { border-top: 2px solid var(--gold); padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; max-width: 1400px; margin: 0 auto; width: 100%; }
+.ans .big { font-family: var(--f-display); color: var(--gold); font-size: clamp(1.5rem, 2.8vw, 2.6rem); line-height: 1.15; }
+.ans .work { font-family: var(--f-math); font-size: clamp(1.05rem, 1.75vw, 1.6rem); line-height: 1.4; color: var(--paper); }
+.ans .work .dg { max-height: 20vh; margin-left: 0; }
+.ans .code { font-size: .95rem; color: var(--muted); }
+.award { display: flex; flex-direction: column; gap: 6px; min-width: 260px; }
+.award h3 { margin: 0; font-size: .9rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.arow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-weight: 700; }
+.arow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow button { border: 0; border-radius: 6px; padding: 5px 10px; font-weight: 700; }
+.arow .plus { background: var(--ok); color: #04210F; }
+.arow .minus { background: var(--bad); color: #2A0507; }
+.arow .done { opacity: .45; }
+.qfoot { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.bigbtn { border: 0; border-radius: 10px; padding: 10px 22px; font-weight: 700; font-size: 1.05rem; background: var(--gold); color: var(--night); }
+.bigbtn.ghost { background: transparent; color: var(--paper); border: 2px solid var(--line); }
+.keys { color: var(--muted); font-size: .85rem; text-align: center; }
+.keys kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-family: var(--f-ui); }
+
+.wagers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.wager { background: var(--board); border: 2px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.wager b { font-size: 1.15rem; }
+.wager small { color: var(--muted); }
+.wager input { background: var(--night); border: 2px solid var(--line); border-radius: 8px; padding: 8px; font-size: 1.4rem; font-family: var(--f-display); color: var(--gold); width: 100%; }
+.flead { text-align: center; font-family: var(--f-display); color: var(--gold); font-size: clamp(2rem, 4vw, 3.6rem); }
+.fsub { text-align: center; color: var(--muted); font-size: 1.1rem; }
+
+@media (max-width: 700px) { .ans { grid-template-columns: 1fr; } .award { min-width: 0; } }
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><h1>Block Test 1 Jeopardy</h1><div>Year 9 · Unit 1 Number and Unit 2 Probability · Block test review · No calculator</div></div>
+    <div class="tools">
+      <button class="tbtn final" id="finalBtn">Final question</button>
+      <button class="tbtn" id="soundBtn" aria-pressed="true">Sound: on</button>
+      <button class="tbtn" id="fsBtn">Full screen</button>
+      <button class="tbtn" id="newBtn">New game</button>
+    </div>
+  </header>
+  <div class="boardwrap"><div class="board" id="board"></div></div>
+  <div class="teams" id="teams"></div>
+</div>
+
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-labelledby="qcat">
+  <div class="qbar">
+    <div class="qcat" id="qcat"></div>
+    <div class="tctl"><button class="tbtn" id="pauseBtn">Pause</button><button class="tbtn" id="restartBtn">Restart</button></div>
+    <div class="timer" id="timer" aria-live="polite">1:00</div>
+  </div>
+  <div class="qbody" id="qbody"></div>
+  <div class="qfoot" id="qfoot"></div>
+  <div class="keys"><kbd>Space</kbd> pause timer · <kbd>A</kbd> show answer · <kbd>Esc</kbd> back to board</div>
+</div>
+
+<script>
+const DATA = {"cats": [{"name": "Factors &amp; Multiples", "sub": "Unit 1 · Number", "qs": [{"v": 100, "t": 60, "code": "97b · like BT1 Q10", "q": "Here is a list of numbers.<br>51 &nbsp; 57 &nbsp; 59 &nbsp; 63 &nbsp; 87 &nbsp; 91<br>Which one is a prime number?", "a": "59", "w": "51 = 3 × 17, 57 = 3 × 19, 63 = 7 × 9, 87 = 3 × 29, 91 = 7 × 13<br>59 has no factors except 1 and 59."}, {"v": 200, "t": 60, "code": "97d · like BT1 Q9", "q": "Tick all that apply. 64 is …<br>Prime &nbsp;·&nbsp; Even &nbsp;·&nbsp; Odd &nbsp;·&nbsp; Square &nbsp;·&nbsp; Cube", "a": "Even, square and cube", "w": "64 = 2 × 32, so it is even (and not prime).<br>64 = 8<sup>2</sup>, so it is square. 64 = 4<sup>3</sup>, so it is a cube."}, {"v": 300, "t": 120, "code": "95b · like BT1 Q6", "q": "List all the common factors of 12, 30 and 18.", "a": "1, 2, 3, 6", "w": "Factors of 12: 1, 2, 3, 4, 6, 12<br>Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30<br>Factors of 18: 1, 2, 3, 6, 9, 18<br>In all three lists: 1, 2, 3, 6"}, {"v": 400, "t": 120, "code": "96e · like BT1 Q7", "q": "Burger buns come in packets of 8. Burgers come in packets of 12.<br>Daniyar wants exactly the same number of buns and burgers.<br>What is the smallest number of each packet he can buy?", "a": "3 packets of buns, 2 packets of burgers", "w": "Multiples of 8: 8, 16, 24, …<br>Multiples of 12: 12, 24, …<br>LCM = 24: 24 ÷ 8 = 3 packets of buns, 24 ÷ 12 = 2 packets of burgers"}, {"v": 500, "t": 180, "code": "96f · like BT1 Q8", "q": "Madina has 48 apples, 36 pears and 60 plums.<br>She wants to share all the fruit into identical piles, with no fruit left over.<br>What is the largest number of piles she can make?", "a": "12 piles", "w": "The number of piles must divide 48, 36 and 60.<br>HCF(48, 36, 60) = 12<br>Each pile has 4 apples, 3 pears and 5 plums."}]}, {"name": "Primes, HCF &amp; LCM", "sub": "Unit 1 · Number", "qs": [{"v": 100, "t": 60, "code": "161a · like BT1 Q11", "q": "Write 36 as the product of its prime factors.", "a": "2 × 2 × 3 × 3 = 2<sup>2</sup> × 3<sup>2</sup>", "w": "36 = 4 × 9 = (2 × 2) × (3 × 3)<br>Check every factor is prime: 2 and 3 are prime."}, {"v": 200, "t": 60, "code": "161a · like BT1 Q11", "q": "Write 84 as the product of its prime factors.<br>Give your answer in index form.", "a": "2<sup>2</sup> × 3 × 7", "w": "84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7<br>So 84 = 2<sup>2</sup> × 3 × 7"}, {"v": 300, "t": 120, "code": "162a · like BT1 Q12", "q": "<i>p</i> = 2<sup>3</sup> × 3<sup>2</sup> × 5<br><i>q</i> = 2<sup>2</sup> × 3<sup>3</sup> × 7<br>Find the Highest Common Factor of <i>p</i> and <i>q</i>. Give your answer in index form.", "a": "2<sup>2</sup> × 3<sup>2</sup> (= 36)", "w": "HCF: take each prime that is in <b>both</b>, with the <b>smaller</b> power.<br>2: smaller of 2<sup>3</sup>, 2<sup>2</sup> → 2<sup>2</sup>; 3: smaller of 3<sup>2</sup>, 3<sup>3</sup> → 3<sup>2</sup><br>5 and 7 are not in both, so leave them out."}, {"v": 400, "t": 120, "code": "162a · like BT1 Q12", "q": "<i>p</i> = 2<sup>5</sup> × 3<sup>2</sup> × 7<sup>3</sup> × 11<br><i>q</i> = 2<sup>2</sup> × 3<sup>4</sup> × 7<br>Find the Highest Common Factor of <i>p</i> and <i>q</i>. Give your answer in index form.", "a": "2<sup>2</sup> × 3<sup>2</sup> × 7", "w": "2: smaller power is 2<sup>2</sup>; 3: smaller power is 3<sup>2</sup>; 7: smaller power is 7<sup>1</sup> = 7<br>11 is only in <i>p</i>, so leave it out.<br>HCF = 2<sup>2</sup> × 3<sup>2</sup> × 7"}, {"v": 500, "t": 180, "code": "162d · like BT1 Q13", "q": "Find the Lowest Common Multiple (LCM) of 60 and 84.<br><span class='hint'>No calculator. Use prime factors.</span>", "a": "420", "w": "60 = 2<sup>2</sup> × 3 × 5 and 84 = 2<sup>2</sup> × 3 × 7<br>LCM: every prime, with the <b>larger</b> power: 2<sup>2</sup> × 3 × 5 × 7 = 420"}]}, {"name": "Standard Form", "sub": "Unit 1 · Number", "qs": [{"v": 100, "t": 60, "code": "302c · like BT1 Q21", "q": "Find the largest value.<br>3.2 × 10<sup>−3</sup> &nbsp; 8.1 × 10<sup>−5</sup> &nbsp; 4.6 × 10<sup>−3</sup> &nbsp; 9.9 × 10<sup>−4</sup> &nbsp; 1.5 × 10<sup>−2</sup>", "a": "1.5 × 10<sup>−2</sup>", "w": "With negative powers, the power closest to zero is the largest: 10<sup>−2</sup> beats 10<sup>−3</sup>, 10<sup>−4</sup>, 10<sup>−5</sup>.<br>1.5 × 10<sup>−2</sup> = 0.015, the others are all less than 0.005."}, {"v": 200, "t": 60, "code": "304e · like BT1 Q22", "q": "Work out (8 × 10<sup>9</sup>) ÷ (2 × 10<sup>3</sup>)<br>Give your answer in standard form.", "a": "4 × 10<sup>6</sup>", "w": "8 ÷ 2 = 4 and 10<sup>9</sup> ÷ 10<sup>3</sup> = 10<sup>9 − 3</sup> = 10<sup>6</sup>"}, {"v": 300, "t": 120, "code": "303b · like BT1 Q23", "q": "Work out 5 × 10<sup>4</sup> + 7 × 10<sup>3</sup><br>Give your answer in standard form.", "a": "5.7 × 10<sup>4</sup>", "w": "5 × 10<sup>4</sup> = 50 000 and 7 × 10<sup>3</sup> = 7 000<br>50 000 + 7 000 = 57 000 = 5.7 × 10<sup>4</sup><br><span class='hint'>Common mistake: 12 × 10<sup>7</sup>. You cannot add the powers.</span>"}, {"v": 400, "t": 120, "code": "303b · like BT1 Q23", "q": "Work out 6 × 10<sup>5</sup> − 4 × 10<sup>4</sup><br>Give your answer in standard form.", "a": "5.6 × 10<sup>5</sup>", "w": "6 × 10<sup>5</sup> = 600 000 and 4 × 10<sup>4</sup> = 40 000<br>600 000 − 40 000 = 560 000 = 5.6 × 10<sup>5</sup>"}, {"v": 500, "t": 180, "code": "304e, 303b · like BT1 Q22–23", "q": "Work out (9 × 10<sup>8</sup> ÷ 3 × 10<sup>2</sup>) + 4 × 10<sup>5</sup><br>Give your answer in standard form.", "a": "3.4 × 10<sup>6</sup>", "w": "9 × 10<sup>8</sup> ÷ 3 × 10<sup>2</sup> = 3 × 10<sup>6</sup> = 3 000 000<br>4 × 10<sup>5</sup> = 400 000<br>3 000 000 + 400 000 = 3 400 000 = 3.4 × 10<sup>6</sup>"}]}, {"name": "Fractions &amp; Surds", "sub": "Unit 1 · Number", "qs": [{"v": 100, "t": 60, "code": "119a · like BT1 Q26", "q": "Work out <span class=\"fr\"><span>5</span><span>9</span></span> × 6<br>Give your answer in its simplest form.", "a": "<span class=\"fr\"><span>10</span><span>3</span></span> = 3<span class=\"fr\"><span>1</span><span>3</span></span>", "w": "<span class=\"fr\"><span>5</span><span>9</span></span> × 6 = <span class=\"fr\"><span>30</span><span>9</span></span> = <span class=\"fr\"><span>10</span><span>3</span></span> = 3<span class=\"fr\"><span>1</span><span>3</span></span>"}, {"v": 200, "t": 60, "code": "120b · like BT1 Q27", "q": "Work out (<span class=\"fr\"><span>3</span><span>7</span></span>)<sup>2</sup>", "a": "<span class=\"fr\"><span>9</span><span>49</span></span>", "w": "Square the top and the bottom: <span class=\"fr\"><span>3<sup>2</sup></span><span>7<sup>2</sup></span></span> = <span class=\"fr\"><span>9</span><span>49</span></span><br><span class='hint'>Not <span class=\"fr\"><span>6</span><span>14</span></span>: squaring is not doubling.</span>"}, {"v": 300, "t": 120, "code": "121b · like BT1 Q28", "q": "Work out 4<span class=\"fr\"><span>4</span><span>5</span></span> ÷ 6", "a": "<span class=\"fr\"><span>4</span><span>5</span></span>", "w": "4<span class=\"fr\"><span>4</span><span>5</span></span> = <span class=\"fr\"><span>24</span><span>5</span></span><br><span class=\"fr\"><span>24</span><span>5</span></span> ÷ 6 = <span class=\"fr\"><span>24</span><span>30</span></span> = <span class=\"fr\"><span>4</span><span>5</span></span>"}, {"v": 400, "t": 120, "code": "334a · like BT1 Q43", "q": "Simplify √72", "a": "6√2", "w": "Find the largest square factor of 72: 72 = 36 × 2<br>√72 = √36 × √2 = 6√2"}, {"v": 500, "t": 180, "code": "389a · like BT1 Q29", "q": "Fully simplify <span class=\"fr\"><span>5<i>x</i></span><span>4</span></span> − <span class=\"fr\"><span>2<i>x</i></span><span>3</span></span>", "a": "<span class=\"fr\"><span>7<i>x</i></span><span>12</span></span>", "w": "Common denominator 12: <span class=\"fr\"><span>15<i>x</i></span><span>12</span></span> − <span class=\"fr\"><span>8<i>x</i></span><span>12</span></span> = <span class=\"fr\"><span>7<i>x</i></span><span>12</span></span>"}]}, {"name": "Venn Diagrams", "sub": "Unit 2 · Probability", "qs": [{"v": 100, "t": 60, "code": "242b · like BT1 Q14", "q": "Set <i>F</i> = students who play football.<br>Set <i>S</i> = students who play a sport.<br>Every student who plays football plays a sport. Which diagram is best?<svg class=\"dg\" viewBox=\"0 0 860 210\" role=\"img\" aria-label=\"Four Venn diagrams: 1 overlapping F and S, 2 separate F and S, 3 S inside F, 4 F inside S.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"15\" y=\"30\" width=\"190\" height=\"150\" rx=\"4\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"110\" y=\"22\" font-size=\"19\" fill=\"#E8C24A\" font-weight=\"700\">Diagram 1</text><circle cx=\"85\" cy=\"105\" r=\"50\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"105\" r=\"50\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"40\" y=\"60\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">F</text><text x=\"180\" y=\"60\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">S</text><rect x=\"227\" y=\"30\" width=\"190\" height=\"150\" rx=\"4\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"322\" y=\"22\" font-size=\"19\" fill=\"#E8C24A\" font-weight=\"700\">Diagram 2</text><circle cx=\"277\" cy=\"105\" r=\"38\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><circle cx=\"367\" cy=\"105\" r=\"38\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"242\" y=\"65\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">F</text><text x=\"402\" y=\"65\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">S</text><rect x=\"439\" y=\"30\" width=\"190\" height=\"150\" rx=\"4\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"534\" y=\"22\" font-size=\"19\" fill=\"#E8C24A\" font-weight=\"700\">Diagram 3</text><circle cx=\"534\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><circle cx=\"534\" cy=\"115\" r=\"30\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"472\" y=\"57\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">F</text><text x=\"534\" y=\"121\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">S</text><rect x=\"651\" y=\"30\" width=\"190\" height=\"150\" rx=\"4\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"746\" y=\"22\" font-size=\"19\" fill=\"#E8C24A\" font-weight=\"700\">Diagram 4</text><circle cx=\"746\" cy=\"105\" r=\"62\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><circle cx=\"746\" cy=\"115\" r=\"30\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"684\" y=\"57\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">S</text><text x=\"746\" y=\"121\" font-size=\"19\" fill=\"#F5F1E6\" font-style=\"italic\">F</text></g></svg>", "a": "Diagram 4", "w": "Everything in <i>F</i> is also in <i>S</i>, so the <i>F</i> circle sits inside the <i>S</i> circle.<br>Diagram 3 is the wrong way round: it says every sports player plays football."}, {"v": 200, "t": 60, "code": "356a · like BT1 Q41", "q": "The Venn diagram shows the frequencies for two events, <i>A</i> and <i>B</i>.<br>Find P(<i>A</i> ∩ <i>B</i>).<svg class=\"dg\" viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Venn diagram with separate circles A = 18 and B = 15, 7 outside.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"260\" rx=\"6\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"28\" y=\"38\" font-size=\"22\" fill=\"#C9D3E3\" font-style=\"italic\">ξ</text><circle cx=\"165\" cy=\"145\" r=\"80\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"355\" cy=\"145\" r=\"80\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"90\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">A</text><text x=\"430\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">B</text><text x=\"165\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">18</text><text x=\"355\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">15</text><text x=\"470\" y=\"250\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">7</text></g></svg>", "a": "0", "w": "<i>A</i> ∩ <i>B</i> means in <b>both</b> <i>A</i> and <i>B</i>.<br>The circles do not overlap, so nothing is in both: P(<i>A</i> ∩ <i>B</i>) = 0.<br>(The events are mutually exclusive.)"}, {"v": 300, "t": 120, "code": "355c · like BT1 Q39", "q": "140 pupils were asked which facilities they use: tennis (<i>T</i>), swimming (<i>S</i>) and gym (<i>G</i>).<br>A pupil is chosen at random. Find the probability that they use the gym and tennis, but not swimming.<svg class=\"dg\" viewBox=\"0 0 520 340\" role=\"img\" aria-label=\"Three-set Venn diagram T, S, G with 140 pupils.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"320\" rx=\"6\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"28\" y=\"38\" font-size=\"22\" fill=\"#C9D3E3\" font-style=\"italic\">ξ</text><circle cx=\"200\" cy=\"120\" r=\"95\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"320\" cy=\"120\" r=\"95\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"260\" cy=\"220\" r=\"95\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"100\" y=\"52\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">T</text><text x=\"420\" y=\"52\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">S</text><text x=\"150\" y=\"312\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">G</text><text x=\"155\" y=\"108\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">22</text><text x=\"365\" y=\"108\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">30</text><text x=\"260\" y=\"283\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">12</text><text x=\"260\" y=\"83\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">15</text><text x=\"195\" y=\"198\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">18</text><text x=\"325\" y=\"198\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">9</text><text x=\"260\" y=\"158\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">24</text><text x=\"470\" y=\"313\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">10</text></g></svg>", "a": "<span class=\"fr\"><span>18</span><span>140</span></span> = <span class=\"fr\"><span>9</span><span>70</span></span>", "w": "Gym and tennis but not swimming is the part of <i>T</i> ∩ <i>G</i> outside <i>S</i>: 18<br>P = 18 ÷ 140 = <span class=\"fr\"><span>9</span><span>70</span></span>"}, {"v": 400, "t": 120, "code": "355d · like BT1 Q40", "q": "50 pupils are surveyed. 12 use the pool and the gym. 30 use the pool. 25 use the gym.<br>Complete the Venn diagram. Find the probability that a pupil uses neither.<svg class=\"dg\" viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Empty Venn diagram with circles P and G.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"260\" rx=\"6\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"28\" y=\"38\" font-size=\"22\" fill=\"#C9D3E3\" font-style=\"italic\">ξ</text><circle cx=\"205\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"315\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"120\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">P</text><text x=\"400\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">G</text></g></svg>", "a": "<span class=\"fr\"><span>7</span><span>50</span></span>", "w": "Both = 12, pool only = 30 − 12 = 18, gym only = 25 − 12 = 13<br>Neither = 50 − (18 + 12 + 13) = 7<br>P(neither) = <span class=\"fr\"><span>7</span><span>50</span></span><svg class=\"dg\" viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Completed Venn: P only 18, both 12, G only 13, outside 7.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"260\" rx=\"6\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"28\" y=\"38\" font-size=\"22\" fill=\"#C9D3E3\" font-style=\"italic\">ξ</text><circle cx=\"205\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"315\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"120\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">P</text><text x=\"400\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">G</text><text x=\"155\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">18</text><text x=\"260\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">12</text><text x=\"365\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">13</text><text x=\"470\" y=\"250\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">7</text></g></svg>"}, {"v": 500, "t": 180, "code": "356d · like BT1 Q42", "q": "80 pupils study languages. 20 study Spanish and Russian. 45 study Spanish. 38 study Russian.<br>Draw a Venn diagram. A pupil is chosen at random. Find P(<i>S</i> ∩ <i>R</i>′).", "a": "<span class=\"fr\"><span>25</span><span>80</span></span> = <span class=\"fr\"><span>5</span><span>16</span></span>", "w": "Both = 20, Spanish only = 45 − 20 = 25, Russian only = 38 − 20 = 18, neither = 80 − 63 = 17<br><i>S</i> ∩ <i>R</i>′ = Spanish <b>and not</b> Russian = Spanish only = 25<br>P = <span class=\"fr\"><span>25</span><span>80</span></span> = <span class=\"fr\"><span>5</span><span>16</span></span><svg class=\"dg\" viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Completed Venn: S only 25, both 20, R only 18, outside 17.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"10\" y=\"10\" width=\"500\" height=\"260\" rx=\"6\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"28\" y=\"38\" font-size=\"22\" fill=\"#C9D3E3\" font-style=\"italic\">ξ</text><circle cx=\"205\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><circle cx=\"315\" cy=\"145\" r=\"100\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"2.5\"/><text x=\"120\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">S</text><text x=\"400\" y=\"62\" font-size=\"24\" fill=\"#E8C24A\" font-style=\"italic\" font-weight=\"700\">R</text><text x=\"155\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">25</text><text x=\"260\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">20</text><text x=\"365\" y=\"152\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">18</text><text x=\"470\" y=\"250\" font-size=\"26\" font-weight=\"700\" fill=\"#F5F1E6\">17</text></g></svg>"}]}, {"name": "Expected Results", "sub": "Unit 2 · Probability", "qs": [{"v": 100, "t": 60, "code": "251c · like BT1 Q36", "q": "A fair 6-sided dice is rolled 90 times.<br>How many times would you expect it to land on 4?", "a": "15 times", "w": "P(4) = <span class=\"fr\"><span>1</span><span>6</span></span><br>Expected number = <span class=\"fr\"><span>1</span><span>6</span></span> × 90 = 15"}, {"v": 200, "t": 60, "code": "251b · like BT1 Q35", "q": "Four students each spun the same spinner several times.<br>Whose results give the best estimate of the probability of landing on blue?<table class=\"tb\"><tr><th></th><th>Daniyar</th><th>Aruzhan</th><th>Tomiris</th><th>Askar</th></tr>\n<tr><td>lands on red</td><td>12</td><td>21</td><td>47</td><td>33</td></tr>\n<tr><td>lands on blue</td><td>8</td><td>19</td><td>73</td><td>27</td></tr></table>", "a": "Tomiris", "w": "Totals: Daniyar 20, Aruzhan 40, Tomiris 120, Askar 60 spins.<br>More trials give a more reliable estimate, so use Tomiris's results."}, {"v": 300, "t": 120, "code": "251g · like BT1 Q38", "q": "A box has 200 sweets. The table shows the probability of picking each flavour.<br>How many cherry sweets are in the box?<table class=\"tb\"><tr><th>Flavour</th><th>Apple</th><th>Cherry</th><th>Lemon</th><th>Mango</th><th>Orange</th></tr>\n<tr><td>Probability</td><td>0.15</td><td></td><td>0.3</td><td>0.2</td><td>0.1</td></tr></table>", "a": "50 sweets", "w": "P(cherry) = 1 − (0.15 + 0.3 + 0.2 + 0.1) = 1 − 0.75 = 0.25<br>0.25 × 200 = 50"}, {"v": 400, "t": 120, "code": "251a, 251c · like BT1 Q34, Q36", "q": "A spinner is spun 50 times. It lands on red 18 times.<br>Use this to estimate how many times it will land on red in 400 spins.", "a": "144 times", "w": "Relative frequency of red = <span class=\"fr\"><span>18</span><span>50</span></span><br><span class=\"fr\"><span>18</span><span>50</span></span> × 400 = 18 × 8 = 144"}, {"v": 500, "t": 180, "code": "251g · like BT1 Q38", "q": "A bag has 300 counters. A counter is picked at random.<br>How many yellow counters are in the bag?<table class=\"tb\"><tr><th>Colour</th><th>Red</th><th>Blue</th><th>Green</th><th>Yellow</th></tr>\n<tr><td>Probability</td><td>0.3</td><td>0.25</td><td><i>x</i></td><td>2<i>x</i></td></tr></table>", "a": "90 counters", "w": "0.3 + 0.25 + <i>x</i> + 2<i>x</i> = 1, so 3<i>x</i> = 0.45 and <i>x</i> = 0.15<br>P(yellow) = 2<i>x</i> = 0.3<br>0.3 × 300 = 90"}]}, {"name": "Tree Diagrams", "sub": "Unit 2 · Probability", "qs": [{"v": 100, "t": 60, "code": "354a · like BT1 Q44", "q": "A bag has 3 red and 5 green counters. Ali takes a counter, keeps it, then takes another.<br>His first counter is red. What is the probability that the second counter is green?", "a": "<span class=\"fr\"><span>5</span><span>7</span></span>", "w": "After a red is taken there are 7 counters left: 2 red and 5 green.<br>P(green second | red first) = <span class=\"fr\"><span>5</span><span>7</span></span>"}, {"v": 200, "t": 60, "code": "354a · like BT1 Q44", "q": "Reuben has 4 blue and 3 purple socks in a bag. He takes one, keeps it, then takes another.<br>Find the probabilities <i>a</i> to <i>f</i>.<svg class=\"dg\" viewBox=\"0 0 700 320\" role=\"img\" aria-label=\"Tree diagram with blanks a to f.\"><g font-family=\"Source Sans 3, Arial, sans-serif\"><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"80\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"288\" y=\"86\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"150.0\" y=\"105.0\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">a</text><line x1=\"360\" y1=\"80\" x2=\"560\" y2=\"35\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"41\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"460.0\" y=\"44.5\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">c</text><line x1=\"360\" y1=\"80\" x2=\"560\" y2=\"125\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"131\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"460.0\" y=\"133.5\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">d</text><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"240\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"288\" y=\"246\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"150.0\" y=\"233.0\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">b</text><line x1=\"360\" y1=\"240\" x2=\"560\" y2=\"195\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"201\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"460.0\" y=\"204.5\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">e</text><line x1=\"360\" y1=\"240\" x2=\"560\" y2=\"285\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"291\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"460.0\" y=\"293.5\" font-size=\"22\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\" font-style=\"italic\">f</text><text x=\"230\" y=\"314\" font-size=\"16\" fill=\"#9FB0C8\">1st pick</text><text x=\"500\" y=\"314\" font-size=\"16\" fill=\"#9FB0C8\">2nd pick</text></g></svg>", "a": "<i>a</i> = <span class=\"fr\"><span>4</span><span>7</span></span>, <i>b</i> = <span class=\"fr\"><span>3</span><span>7</span></span>, <i>c</i> = <span class=\"fr\"><span>3</span><span>6</span></span>, <i>d</i> = <span class=\"fr\"><span>3</span><span>6</span></span>, <i>e</i> = <span class=\"fr\"><span>4</span><span>6</span></span>, <i>f</i> = <span class=\"fr\"><span>2</span><span>6</span></span>", "w": "Second pick: there are only 6 socks left, and one fewer of the colour already taken.<svg class=\"dg\" viewBox=\"0 0 700 320\" role=\"img\" aria-label=\"Completed tree diagram.\"><g font-family=\"Source Sans 3, Arial, sans-serif\"><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"80\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"288\" y=\"86\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"150.0\" y=\"93.0\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">4</text><line x1=\"141.0\" y1=\"98.0\" x2=\"159.0\" y2=\"98.0\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"150.0\" y=\"118.0\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">7</text><line x1=\"360\" y1=\"80\" x2=\"560\" y2=\"35\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"41\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"460.0\" y=\"32.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">3</text><line x1=\"451.0\" y1=\"37.5\" x2=\"469.0\" y2=\"37.5\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"460.0\" y=\"57.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">6</text><line x1=\"360\" y1=\"80\" x2=\"560\" y2=\"125\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"131\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"460.0\" y=\"121.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">3</text><line x1=\"451.0\" y1=\"126.5\" x2=\"469.0\" y2=\"126.5\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"460.0\" y=\"146.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">6</text><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"240\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"288\" y=\"246\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"150.0\" y=\"221.0\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">3</text><line x1=\"141.0\" y1=\"226.0\" x2=\"159.0\" y2=\"226.0\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"150.0\" y=\"246.0\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">7</text><line x1=\"360\" y1=\"240\" x2=\"560\" y2=\"195\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"201\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Blue</text><text x=\"460.0\" y=\"192.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">4</text><line x1=\"451.0\" y1=\"197.5\" x2=\"469.0\" y2=\"197.5\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"460.0\" y=\"217.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">6</text><line x1=\"360\" y1=\"240\" x2=\"560\" y2=\"285\" stroke=\"#C9D3E3\" stroke-width=\"2.5\"/><text x=\"568\" y=\"291\" font-size=\"20\" fill=\"#E8C24A\" font-weight=\"700\">Purple</text><text x=\"460.0\" y=\"281.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">2</text><line x1=\"451.0\" y1=\"286.5\" x2=\"469.0\" y2=\"286.5\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"460.0\" y=\"306.5\" font-size=\"20\" fill=\"#F5F1E6\" text-anchor=\"middle\" font-weight=\"700\">6</text><text x=\"230\" y=\"314\" font-size=\"16\" fill=\"#9FB0C8\">1st pick</text><text x=\"500\" y=\"314\" font-size=\"16\" fill=\"#9FB0C8\">2nd pick</text></g></svg>"}, {"v": 300, "t": 120, "code": "354c · like BT1 Q44–45", "q": "Reuben has 4 blue and 3 purple socks. He takes two socks without replacement.<br>Find the probability that both socks are the same colour.", "a": "<span class=\"fr\"><span>18</span><span>42</span></span> = <span class=\"fr\"><span>3</span><span>7</span></span>", "w": "P(blue, blue) = <span class=\"fr\"><span>4</span><span>7</span></span> × <span class=\"fr\"><span>3</span><span>6</span></span> = <span class=\"fr\"><span>12</span><span>42</span></span><br>P(purple, purple) = <span class=\"fr\"><span>3</span><span>7</span></span> × <span class=\"fr\"><span>2</span><span>6</span></span> = <span class=\"fr\"><span>6</span><span>42</span></span><br>Same colour = <span class=\"fr\"><span>12</span><span>42</span></span> + <span class=\"fr\"><span>6</span><span>42</span></span> = <span class=\"fr\"><span>18</span><span>42</span></span> = <span class=\"fr\"><span>3</span><span>7</span></span>"}, {"v": 400, "t": 120, "code": "354c · like BT1 Q45", "q": "A bag has 3 blue, 2 black and 1 purple ball. Gabriel takes one, keeps it, then takes another.<br>Find the probability that he takes at least one blue ball.", "a": "<span class=\"fr\"><span>4</span><span>5</span></span>", "w": "P(no blue) = <span class=\"fr\"><span>3</span><span>6</span></span> × <span class=\"fr\"><span>2</span><span>5</span></span> = <span class=\"fr\"><span>6</span><span>30</span></span> = <span class=\"fr\"><span>1</span><span>5</span></span><br>P(at least one blue) = 1 − <span class=\"fr\"><span>1</span><span>5</span></span> = <span class=\"fr\"><span>4</span><span>5</span></span>"}, {"v": 500, "t": 180, "code": "354c · like BT1 Q45", "q": "A bag has 5 red, 3 yellow and 2 green sweets. Aruzhan takes one, eats it, then takes another.<br>Find the probability that the two sweets are different colours.", "a": "<span class=\"fr\"><span>31</span><span>45</span></span>", "w": "P(same) = <span class=\"fr\"><span>5</span><span>10</span></span>×<span class=\"fr\"><span>4</span><span>9</span></span> + <span class=\"fr\"><span>3</span><span>10</span></span>×<span class=\"fr\"><span>2</span><span>9</span></span> + <span class=\"fr\"><span>2</span><span>10</span></span>×<span class=\"fr\"><span>1</span><span>9</span></span> = <span class=\"fr\"><span>20</span><span>90</span></span> + <span class=\"fr\"><span>6</span><span>90</span></span> + <span class=\"fr\"><span>2</span><span>90</span></span> = <span class=\"fr\"><span>28</span><span>90</span></span><br>P(different) = 1 − <span class=\"fr\"><span>28</span><span>90</span></span> = <span class=\"fr\"><span>62</span><span>90</span></span> = <span class=\"fr\"><span>31</span><span>45</span></span>"}]}], "final": {"v": "Final", "t": 180, "code": "53c, 97b, 354c · like BT1 Q4, Q10, Q45", "q": "A bag has six counters. Each counter shows a different factor of 18.<br>Two counters are taken at random, without replacement.<br>Find the probability that both counters show a prime number.", "a": "<span class=\"fr\"><span>1</span><span>15</span></span>", "w": "Factors of 18: 1, 2, 3, 6, 9, 18. The primes are 2 and 3 (1 is not prime).<br>P(prime, prime) = <span class=\"fr\"><span>2</span><span>6</span></span> × <span class=\"fr\"><span>1</span><span>5</span></span> = <span class=\"fr\"><span>2</span><span>30</span></span> = <span class=\"fr\"><span>1</span><span>15</span></span>"}};
+const VALUES = [100, 200, 300, 400, 500];
+const KEY = "y9-bt1-review-jeopardy-v1";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function fresh() { return { teams: [1, 2, 3, 4].map((n) => ({ name: "Team " + n, score: 0 })), played: {}, sound: true, final: null }; }
+let S = (() => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : fresh(); } catch (e) { return fresh(); } })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- board ---------- */
+function renderBoard() {
+  let h = DATA.cats.map((c) => `<div class="chead"><b>${c.name}</b><span>${c.sub}</span></div>`).join("");
+  VALUES.forEach((v, r) => {
+    DATA.cats.forEach((c, ci) => {
+      const id = ci + "-" + r, p = !!S.played[id];
+      h += `<button class="tile ${p ? "played" : ""}" data-c="${ci}" data-r="${r}" aria-label="${esc(c.name.replace(/&amp;/g, "&"))} for ${v}${p ? ", played" : ""}">${v}</button>`;
+    });
+  });
+  $("#board").innerHTML = h;
+}
+function renderTeams() {
+  $("#teams").innerHTML = S.teams.map((t, i) => `<div class="team">
+      <input id="tname${i}" data-i="${i}" value="${esc(t.name)}" aria-label="Team ${i + 1} name" maxlength="24">
+      <button class="rm" data-rm="${i}" title="Remove this team" aria-label="Remove ${esc(t.name)}" ${S.teams.length <= 2 ? "hidden" : ""}>×</button>
+      <div class="sc ${t.score < 0 ? "neg" : ""}">${t.score}</div>
+      <div class="pm"><button data-add="${i}" data-amt="-100" aria-label="Take 100 from ${esc(t.name)}">−100</button><button data-add="${i}" data-amt="100" aria-label="Give 100 to ${esc(t.name)}">+100</button></div>
+    </div>`).join("") + (S.teams.length < 8 ? `<button class="addteam" id="addTeam">+ Add team</button>` : "");
+}
+function render() { renderBoard(); renderTeams(); $("#soundBtn").textContent = "Sound: " + (S.sound ? "on" : "off"); $("#soundBtn").setAttribute("aria-pressed", S.sound); }
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(freqs) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.connect(g); g.connect(AC.destination); const t0 = AC.currentTime + k * 0.3; g.gain.setValueAtTime(.22, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .28); o.start(t0); o.stop(t0 + .3); });
+  } catch (e) {}
+}
+
+/* ---------- timer ---------- */
+let T = { total: 60, left: 60, running: false, end: 0, iv: null };
+function tStart(total) { T.total = total; T.left = total; tRun(); }
+function tRun() { clearInterval(T.iv); T.running = true; T.end = Date.now() + T.left * 1000; T.iv = setInterval(tTick, 200); tDraw(); }
+function tPause() { if (!T.running) { if (T.left > 0) tRun(); return; } T.running = false; clearInterval(T.iv); T.left = Math.max(0, (T.end - Date.now()) / 1000); tDraw(); }
+function tStop() { T.running = false; clearInterval(T.iv); }
+function tTick() { T.left = Math.max(0, (T.end - Date.now()) / 1000); if (T.left <= 0) { tStop(); beep([880, 880, 660]); } tDraw(); }
+function tDraw() {
+  const el = $("#timer"), s = Math.ceil(T.left);
+  if (s <= 0) { el.textContent = "Time's up"; el.className = "timer up"; $("#pauseBtn").textContent = "Pause"; return; }
+  el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  el.className = "timer" + (s <= 10 ? " low" : "") + (T.running ? "" : " paused");
+  $("#pauseBtn").textContent = T.running ? "Pause" : "Resume";
+}
+
+/* ---------- question screen ---------- */
+let cur = null; // {c, r} or "final"
+let lastFocus = null;
+function openQ(ci, r) {
+  const c = DATA.cats[ci], q = c.qs[r];
+  cur = { c: ci, r, answered: false, awarded: {} };
+  S.played[ci + "-" + r] = true; save(); renderBoard();
+  lastFocus = document.activeElement;
+  $("#qcat").innerHTML = `${c.name} · ${q.v}<small>${Math.round(q.t / 60)} min</small>`;
+  $("#qbody").innerHTML = `<div class="qtext">${q.q}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="showA">Show answer</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  $("#qs").hidden = false; tStart(q.t); $("#showA").focus(); fitCheck();
+}
+function awardHtml(val) {
+  return `<div class="award"><h3>Award ${val} points</h3>` + S.teams.map((t, i) =>
+    `<div class="arow"><span>${esc(t.name)}</span><button class="plus" data-aw="${i}" data-amt="${val}">+${val}</button><button class="minus" data-aw="${i}" data-amt="${-val}">−${val}</button></div>`).join("") + `</div>`;
+}
+function showAnswer() {
+  if (!cur || cur.answered) return;
+  if (cur === "final" || cur.final) return finalAnswer();
+  cur.answered = true;
+  const q = DATA.cats[cur.c].qs[cur.r];
+  $("#qbody").insertAdjacentHTML("beforeend", `<div class="ans"><div><div class="big">${q.a}</div><div class="work">${q.w}</div><div class="code">Curriculum code: ${q.code}</div></div>${awardHtml(q.v)}</div>`);
+  $("#showA").remove();
+  // when the answer has its own (completed) diagram, hide the blank one in the question to save space
+  const qd = document.querySelector("#qbody .qtext .dg"), ad = document.querySelector("#qbody .ans .dg");
+  if (qd && ad) qd.setAttribute("hidden", "");
+  fitCheck();
+}
+function closeQ() {
+  tStop(); $("#qs").hidden = true; cur = null; render();
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+function fitCheck() {
+  // Shrink the question text a little if the screen would overflow (keeps everything on one screen).
+  const b = $("#qbody"), t = b.querySelector(".qtext");
+  if (!t) return;
+  t.style.fontSize = "";
+  let k = 1;
+  while (b.scrollHeight > b.clientHeight + 2 && k > 0.6) { k -= 0.05; t.style.fontSize = `calc(${k} * clamp(1.5rem, 3.1vw, 3rem))`; const w = b.querySelector(".work"); if (w) w.style.fontSize = `calc(${Math.max(k, 0.75)} * clamp(1.05rem, 1.75vw, 1.6rem))`; }
+}
+
+/* ---------- final ---------- */
+function openFinal() {
+  lastFocus = document.activeElement;
+  cur = { final: true, stage: "wager", done: {} };
+  S.final = S.final || { wagers: S.teams.map(() => 0) };
+  $("#qcat").innerHTML = `Final question<small>3 min · wagers</small>`;
+  $("#timer").textContent = ""; $("#timer").className = "timer";
+  $("#qbody").innerHTML = `<div class="flead">Final Jeopardy</div><div class="fsub">Topic: <b>Factors, primes and tree diagrams</b>. Each team writes down a wager — up to its current score.</div>
+    <div class="wagers">${S.teams.map((t, i) => `<label class="wager" for="wg${i}"><b>${esc(t.name)}</b><small>Score ${t.score} · max wager ${Math.max(0, t.score)}</small><input id="wg${i}" type="number" min="0" max="${Math.max(0, t.score)}" step="50" value="${Math.min(S.final.wagers[i] || 0, Math.max(0, t.score))}"></label>`).join("")}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="revealF">Lock wagers and show the question</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  $("#qs").hidden = false; tStop();
+}
+function revealFinal() {
+  S.final.wagers = S.teams.map((t, i) => { const v = Math.round(+($("#wg" + i).value) || 0); return Math.max(0, Math.min(v, Math.max(0, t.score))); });
+  save(); cur.stage = "q";
+  $("#qbody").innerHTML = `<div class="qtext">${DATA.final.q}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="showA">Show answer</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  tStart(DATA.final.t); $("#showA").focus(); fitCheck();
+}
+function finalAnswer() {
+  if (cur.stage !== "q") return;
+  cur.stage = "a";
+  const f = DATA.final;
+  $("#qbody").insertAdjacentHTML("beforeend", `<div class="ans"><div><div class="big">${f.a}</div><div class="work">${f.w}</div><div class="code">Curriculum codes: ${f.code}</div></div>
+    <div class="award"><h3>Correct or not?</h3>${S.teams.map((t, i) => `<div class="arow"><span>${esc(t.name)} (${S.final.wagers[i]})</span><button class="plus" data-fw="${i}" data-ok="1">Right</button><button class="minus" data-fw="${i}" data-ok="0">Wrong</button></div>`).join("")}</div></div>`);
+  $("#showA").remove(); fitCheck();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("tile")) return openQ(+b.dataset.c, +b.dataset.r);
+  if (b.dataset.add != null) { S.teams[+b.dataset.add].score += +b.dataset.amt; save(); renderTeams(); return; }
+  if (b.dataset.rm != null) { if (S.teams.length > 2) { S.teams.splice(+b.dataset.rm, 1); save(); renderTeams(); } return; }
+  if (b.id === "addTeam") { if (S.teams.length < 8) { S.teams.push({ name: "Team " + (S.teams.length + 1), score: 0 }); save(); renderTeams(); } return; }
+  if (b.id === "showA") return showAnswer();
+  if (b.id === "backB") return closeQ();
+  if (b.id === "revealF") return revealFinal();
+  if (b.dataset.aw != null) {
+    S.teams[+b.dataset.aw].score += +b.dataset.amt; save();
+    b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 400);
+    b.textContent = (+b.dataset.amt > 0 ? "+" : "−") + Math.abs(+b.dataset.amt) + " ✓"; setTimeout(() => (b.textContent = (+b.dataset.amt > 0 ? "+" : "−") + Math.abs(+b.dataset.amt)), 900);
+    return;
+  }
+  if (b.dataset.fw != null) {
+    const i = +b.dataset.fw; if (cur.done[i]) return;
+    cur.done[i] = true; S.teams[i].score += (b.dataset.ok === "1" ? 1 : -1) * (S.final.wagers[i] || 0); save();
+    b.parentElement.querySelectorAll("button").forEach((x) => x.classList.add("done"));
+    b.textContent += " ✓"; return;
+  }
+});
+document.addEventListener("input", (e) => { if (e.target.matches(".team input")) { S.teams[+e.target.dataset.i].name = e.target.value || "Team"; save(); } });
+document.addEventListener("change", (e) => { if (e.target.matches(".team input")) renderTeams(); });
+document.addEventListener("keydown", (e) => {
+  if ($("#qs").hidden) return;
+  const typing = e.target.matches("input");
+  if (e.key === "Escape") { e.preventDefault(); return closeQ(); }
+  if (typing) return;
+  if (e.key === " ") { e.preventDefault(); if (!cur || cur.final && cur.stage === "wager") return; return tPause(); }
+  if (e.key === "a" || e.key === "A") { e.preventDefault(); return showAnswer(); }
+});
+$("#pauseBtn").onclick = () => { if (cur && !(cur.final && cur.stage === "wager")) tPause(); };
+$("#restartBtn").onclick = () => { if (cur && !(cur.final && cur.stage === "wager")) tStart(T.total); };
+$("#finalBtn").onclick = openFinal;
+$("#soundBtn").onclick = () => { S.sound = !S.sound; save(); render(); if (S.sound) beep([660]); };
+$("#fsBtn").onclick = () => {
+  try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); } catch (e) {}
+};
+document.addEventListener("fullscreenchange", () => { $("#fsBtn").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; });
+let newArm = null;
+$("#newBtn").onclick = () => {
+  const b = $("#newBtn");
+  if (!newArm) { b.textContent = "Click again to reset"; b.classList.add("warn"); newArm = setTimeout(() => { newArm = null; b.textContent = "New game"; b.classList.remove("warn"); }, 3000); return; }
+  clearTimeout(newArm); newArm = null; b.textContent = "New game"; b.classList.remove("warn");
+  const names = S.teams.map((t) => t.name), snd = S.sound;
+  S = fresh(); S.sound = snd; S.teams = names.map((n) => ({ name: n, score: 0 })); save(); render();
+};
+window.addEventListener("resize", () => { if (!$("#qs").hidden) fitCheck(); });
+render();
+</script>
+
+</body></html>
