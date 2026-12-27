@@ -1,0 +1,37 @@
+"Blooket
+Import Template",,,,,,,
+Question #,Question Text,Answer 1,Answer 2,"Answer 3
+(Optional)","Answer 4
+(Optional)","Time Limit (sec)
+(Max: 300 seconds)","Correct Answer(s)
+(Only include Answer #)"
+1,What is 15% of 240?,36,24,3.6,360,20,1
+2,Which multiplier increases an amount by 7%?,0.93,7,1.07,1.7,20,3
+3,Which multiplier decreases an amount by 35%?,0.035,1.35,0.35,0.65,20,4
+4,Increase 80 by 15%.,68,12,95,92,20,4
+5,Decrease 250 by 12%.,30,238,220,280,30,3
+6,Write 3/8 as a percentage.,38%,3.8%,37.5%,0.375%,20,3
+7,A price rises from 40₸ to 50₸. What is the percentage increase?,125%,10%,25%,20%,30,3
+8,A price falls from 50₸ to 40₸. What is the percentage decrease?,80%,20%,10%,25%,30,2
+9,18 is what percentage of 72?,18%,25%,40%,400%,30,2
+10,"After a 20% increase, a jacket costs 9 600₸. What was the original price?",7 680₸,11 520₸,8 000₸,7 600₸,45,3
+11,"After a 36% discount, a jacket costs 5 120₸. What was the original price?",3 276.80₸,6 963.20₸,8 000₸,7 000₸,45,3
+12,A price is increased by 10% and then decreased by 10%. What is the overall change?,A 1% decrease,A 1% increase,A 20% decrease,No change,30,1
+13,A 20% discount followed by a further 10% discount is the same as a single discount of:,30%,72%,28%,2%,30,3
+14,200 000₸ is invested at 5% compound interest per year. How much is it worth after 2 years?,210 000₸,210 250₸,220 000₸,220 500₸,45,4
+15,Which calculation gives the value of 3 000₸ after 4 years at 6% compound interest?,3 000 × 0.06⁴,3 000 × 1.06⁴,3 000 × 1.6⁴,3 000 × 1.24,30,2
+16,A car worth 8 000 000₸ loses 15% of its value each year. What is it worth after 2 years?,6 800 000₸,5 600 000₸,10 580 000₸,5 780 000₸,60,4
+17,1 000₸ is invested for 3 years at 10% per year. How much more does compound interest earn than simple interest?,0₸,331₸,300₸,31₸,60,4
+18,Which is larger: 40% of 70 or 70% of 40?,40% of 70,You can't tell,70% of 40,They are equal,20,4
+19,Money grows by 20% a year (compound). After how many whole years is it first more than double?,3,4,10,5,45,2
+20,A shirt's price is increased by x% and then decreased by x%. The final price is 84% of the original. What is x?,16,8,4,40,60,4
+21,Money is invested at 8% compound interest per year for 5 years. What is the overall multiplier?,0.08⁵,1.4,1.08 × 5,1.08⁵,30,4
+22,50 000₸ is invested at 10% compound interest per year. How much is it worth after 3 years?,55 000₸,66 550₸,66 000₸,65 000₸,45,2
+23,400 000₸ is invested at 15% compound interest per year. How much interest is earned in 2 years?,120 000₸,529 000₸,129 000₸,60 000₸,60,3
+24,A deposit grows from 100 000₸ to 121 000₸ in 2 years at a fixed compound rate. What is the annual rate?,11%,10.5%,10%,21%,45,3
+25,Bank A pays 12% once a year. Bank B pays 1% every month (compound). Which pays more in one year?,They pay the same,You can't tell,Bank A,Bank B,30,4
+26,1 000₸ is invested at 1% compound interest per month. What is it worth after 12 months?,1 120₸,1 126.83₸,1 268.30₸,1 012₸,60,2
+27,Aiko borrows 300 000₸ at 4% compound interest per month and repays nothing. How much does she owe after 2 months?,312 480₸,324 000₸,312 000₸,324 480₸,45,4
+28,"After 3 years at 20% compound interest, a deposit is worth 864 000₸. What was the original deposit?",691 200₸,540 000₸,500 000₸,518 400₸,60,3
+29,"Using the rule of 72, about how many years does money take to double at 6% compound interest?",6,12,16.7,72,30,2
+30,"Interest is 2% per month, compound. What is the percentage increase over one year, to 1 decimal place?",22.4%,24%,26.8%,12%,60,3

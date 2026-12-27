@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Percentages Jeopardy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a classroom game-show board — 7 category columns over a team score rail; questions open as a full-screen card. Single deliberate dark look (projector). */
+:root {
+  --night: #071A33;      /* page ground */
+  --board: #0E2A54;      /* tiles */
+  --board-hi: #17407A;   /* hovered tile */
+  --line: #24508F;       /* tile edges */
+  --gold: #E8C24A;       /* values, accents */
+  --paper: #F5F1E6;      /* main text */
+  --muted: #9FB0C8;      /* secondary text */
+  --ok: #3BB273;
+  --bad: #E5484D;
+  --played: #0A1F3D;
+  --f-display: "Alfa Slab One", "Rockwell", "Georgia", serif;
+  --f-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --f-ui: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--night); color: var(--paper); font-family: var(--f-ui); font-size: 16px; }
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; gap: 12px; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { flex: 1; min-width: 0; }
+.brand h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: .02em; color: var(--gold); line-height: 1.1; }
+.brand div { color: var(--muted); font-size: .95rem; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.tbtn { background: transparent; border: 1.5px solid var(--line); color: var(--paper); border-radius: 8px; padding: 7px 12px; font-weight: 600; font-size: .92rem; }
+.tbtn:hover { border-color: var(--gold); }
+.tbtn.final { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.tbtn.warn { border-color: var(--bad); color: var(--bad); }
+
+.boardwrap { overflow-x: auto; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.board { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 8px; min-width: 900px; grid-template-rows: auto repeat(5, minmax(64px, 1fr)); }
+.chead { background: var(--board); border: 2px solid var(--line); border-radius: 8px; padding: 10px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 86px; }
+.chead b { font-family: var(--f-display); font-weight: 400; font-size: clamp(.95rem, 1.25vw, 1.25rem); line-height: 1.1; text-wrap: balance; color: var(--paper); letter-spacing: .01em; }
+.chead span { font-size: .78rem; color: var(--muted); line-height: 1.2; }
+.tile { background: var(--board); border: 2px solid var(--line); border-radius: 8px; font-family: var(--f-display); font-size: clamp(1.6rem, 3vw, 2.8rem); color: var(--gold); text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: background .15s, transform .15s; }
+.tile:hover { background: var(--board-hi); transform: translateY(-2px); }
+.tile.played { background: var(--played); color: #3A4E6E; text-shadow: none; border-color: #16294A; }
+@media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none; } }
+
+.teams { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.team { flex: 1 1 170px; min-width: 0; background: var(--board); border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.team input { background: transparent; border: 0; border-bottom: 1px dashed var(--line); padding: 2px 0; font-weight: 700; font-size: 1.05rem; min-width: 0; width: 100%; }
+.team .rm { background: none; border: 0; color: var(--muted); font-size: 1.1rem; padding: 0 4px; }
+.team .rm:hover { color: var(--bad); }
+.team .sc { font-family: var(--f-display); font-size: 1.9rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.team .sc.neg { color: var(--bad); }
+.team .pm { display: flex; gap: 4px; }
+.team .pm button { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 2px 8px; font-weight: 700; font-size: .85rem; }
+.team .pm button:hover { border-color: var(--gold); }
+.addteam { flex: 0 0 auto; background: transparent; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-weight: 700; padding: 8px 14px; }
+.addteam:hover { color: var(--paper); border-color: var(--gold); }
+
+/* ---------- question screen ---------- */
+.qs { position: fixed; inset: 0; z-index: 20; background: radial-gradient(ellipse at 50% 30%, #12366B 0%, var(--night) 70%); display: flex; flex-direction: column; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); gap: 10px; }
+.qbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.qcat { flex: 1; min-width: 0; font-family: var(--f-display); font-size: clamp(1rem, 1.8vw, 1.5rem); color: var(--gold); }
+.qcat small { font-family: var(--f-ui); color: var(--muted); font-size: .9rem; margin-left: 8px; }
+.timer { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 3.4rem); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; color: var(--paper); line-height: 1; }
+.timer.low { color: var(--bad); }
+.timer.up { font-size: clamp(1.4rem, 2.6vw, 2.4rem); color: var(--bad); }
+.timer.paused { opacity: .55; }
+.tctl { display: flex; gap: 6px; }
+.qbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.qtext { font-family: var(--f-math); font-size: clamp(1.5rem, 3.1vw, 3rem); line-height: 1.32; text-wrap: balance; max-width: 1400px; margin: 0 auto; width: 100%; }
+.qtext ol { margin: .2em 0 0; padding-left: 1.6em; }
+.qtext .hint { font-family: var(--f-ui); font-size: .55em; color: var(--muted); }
+.dg { display: block; max-width: 100%; width: min(760px, 100%); height: auto; margin: .35em auto 0; max-height: 30vh; }
+.tb { border-collapse: collapse; margin: .4em auto 0; font-family: var(--f-ui); font-size: .62em; }
+.tb th, .tb td { border: 2px solid var(--line); padding: .25em .8em; text-align: left; }
+.tb th { color: var(--gold); }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .9em; line-height: 1.05; margin: 0 .12em; }
+.fr > span:first-child { border-bottom: .07em solid currentColor; padding: 0 .15em; }
+.fr > span:last-child { padding: 0 .15em; }
+sup { font-size: .62em; vertical-align: .55em; line-height: 0; }
+.ans { border-top: 2px solid var(--gold); padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; max-width: 1400px; margin: 0 auto; width: 100%; }
+.ans .big { font-family: var(--f-display); color: var(--gold); font-size: clamp(1.5rem, 2.8vw, 2.6rem); line-height: 1.15; }
+.ans .work { font-family: var(--f-math); font-size: clamp(1.05rem, 1.75vw, 1.6rem); line-height: 1.4; color: var(--paper); }
+.ans .work .dg { max-height: 20vh; margin-left: 0; }
+.ans .code { font-size: .95rem; color: var(--muted); }
+.award { display: flex; flex-direction: column; gap: 6px; min-width: 260px; }
+.award h3 { margin: 0; font-size: .9rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.arow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-weight: 700; }
+.arow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow button { border: 0; border-radius: 6px; padding: 5px 10px; font-weight: 700; }
+.arow .plus { background: var(--ok); color: #04210F; }
+.arow .minus { background: var(--bad); color: #2A0507; }
+.arow .done { opacity: .45; }
+.qfoot { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.bigbtn { border: 0; border-radius: 10px; padding: 10px 22px; font-weight: 700; font-size: 1.05rem; background: var(--gold); color: var(--night); }
+.bigbtn.ghost { background: transparent; color: var(--paper); border: 2px solid var(--line); }
+.keys { color: var(--muted); font-size: .85rem; text-align: center; }
+.keys kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-family: var(--f-ui); }
+
+.wagers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.wager { background: var(--board); border: 2px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.wager b { font-size: 1.15rem; }
+.wager small { color: var(--muted); }
+.wager input { background: var(--night); border: 2px solid var(--line); border-radius: 8px; padding: 8px; font-size: 1.4rem; font-family: var(--f-display); color: var(--gold); width: 100%; }
+.flead { text-align: center; font-family: var(--f-display); color: var(--gold); font-size: clamp(2rem, 4vw, 3.6rem); }
+.fsub { text-align: center; color: var(--muted); font-size: 1.1rem; }
+
+@media (max-width: 700px) { .ans { grid-template-columns: 1fr; } .award { min-width: 0; } }
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><h1>Percentages Jeopardy</h1><div>Year 9 · Unit 5 Percentages · Revision</div></div>
+    <div class="tools">
+      <button class="tbtn final" id="finalBtn">Final question</button>
+      <button class="tbtn" id="soundBtn" aria-pressed="true">Sound: on</button>
+      <button class="tbtn" id="fsBtn">Full screen</button>
+      <button class="tbtn" id="newBtn">New game</button>
+    </div>
+  </header>
+  <div class="boardwrap"><div class="board" id="board"></div></div>
+  <div class="teams" id="teams"></div>
+</div>
+
+<div class="qs" id="qs" hidden role="dialog" aria-modal="true" aria-labelledby="qcat">
+  <div class="qbar">
+    <div class="qcat" id="qcat"></div>
+    <div class="tctl"><button class="tbtn" id="pauseBtn">Pause</button><button class="tbtn" id="restartBtn">Restart</button></div>
+    <div class="timer" id="timer" aria-live="polite">1:00</div>
+  </div>
+  <div class="qbody" id="qbody"></div>
+  <div class="qfoot" id="qfoot"></div>
+  <div class="keys"><kbd>Space</kbd> pause timer · <kbd>A</kbd> show answer · <kbd>Esc</kbd> back to board</div>
+</div>
+
+<script>
+const DATA = {"cats": [{"name": "Increase &amp; Decrease", "sub": "Percentage increase and decrease", "qs": [{"v": 100, "t": 60, "code": "220a", "q": "Increase 120 by 15% using chunking.<br><span class='hint'>No calculator.</span>", "a": "138", "w": "10% of 120 = 12 and 5% of 120 = 6, so 15% = 18.<br>120 + 18 = 138"}, {"v": 200, "t": 60, "code": "221a", "q": "Write the decimal multiplier for:<ol type='a'><li>an increase of 9%</li><li>a decrease of 15%</li><li>an increase of 200%</li></ol>", "a": "(a) 1.09 &nbsp; (b) 0.85 &nbsp; (c) 3", "w": "(a) 100% + 9% = 109% → 1.09<br>(b) 100% − 15% = 85% → 0.85<br>(c) 100% + 200% = 300% → 3"}, {"v": 300, "t": 120, "code": "221b", "q": "Decrease 4 650₸ by 17%.<br><span class='hint'>Calculator allowed.</span>", "a": "3 859.50₸", "w": "100% − 17% = 83%, so the multiplier is 0.83.<br>4 650 × 0.83 = 3 859.50₸"}, {"v": 400, "t": 120, "code": "220a", "q": "Decrease 660 by 35%.<br><span class='hint'>No calculator.</span>", "a": "429", "w": "10% = 66, so 30% = 198 and 5% = 33.<br>35% = 198 + 33 = 231<br>660 − 231 = 429"}, {"v": 500, "t": 180, "code": "221d", "q": "Which shop gives better value for money? Show your working.<svg class=\"dg\" viewBox=\"0 0 760 230\" role=\"img\" aria-label=\"Two rice packs. Shop A: 600 g for 840 tenge, 20% off. Shop B: 1 kg for 1 250 tenge with 15% extra rice free.\">\n<g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\">\n<rect x=\"40\" y=\"20\" width=\"300\" height=\"190\" rx=\"14\" fill=\"#F5F1E6\"/><rect x=\"40\" y=\"20\" width=\"300\" height=\"46\" rx=\"14\" fill=\"#E8C24A\"/><rect x=\"40\" y=\"50\" width=\"300\" height=\"16\" fill=\"#E8C24A\"/>\n<text x=\"190\" y=\"52\" font-size=\"28\" font-weight=\"700\" fill=\"#071A33\">Shop A</text>\n<text x=\"190\" y=\"112\" font-size=\"34\" font-weight=\"700\" fill=\"#071A33\">600 g</text>\n<text x=\"190\" y=\"152\" font-size=\"30\" fill=\"#071A33\">840₸</text>\n<text x=\"190\" y=\"192\" font-size=\"26\" font-weight=\"700\" fill=\"#B3261E\">20% off</text>\n<rect x=\"420\" y=\"20\" width=\"300\" height=\"190\" rx=\"14\" fill=\"#F5F1E6\"/><rect x=\"420\" y=\"20\" width=\"300\" height=\"46\" rx=\"14\" fill=\"#E8C24A\"/><rect x=\"420\" y=\"50\" width=\"300\" height=\"16\" fill=\"#E8C24A\"/>\n<text x=\"570\" y=\"52\" font-size=\"28\" font-weight=\"700\" fill=\"#071A33\">Shop B</text>\n<text x=\"570\" y=\"112\" font-size=\"34\" font-weight=\"700\" fill=\"#071A33\">1 kg</text>\n<text x=\"570\" y=\"152\" font-size=\"30\" fill=\"#071A33\">1 250₸</text>\n<text x=\"570\" y=\"192\" font-size=\"26\" font-weight=\"700\" fill=\"#1E7A46\">+15% extra free</text>\n</g></svg>", "a": "Shop B", "w": "Shop A: 840 × 0.8 = 672₸ for 600 g → 672 ÷ 6 = 112₸ per 100 g<br>Shop B: 1 kg × 1.15 = 1.15 kg = 1 150 g for 1 250₸ → 1 250 ÷ 11.5 = 108.70₸ per 100 g<br>Shop B is cheaper per gram."}]}, {"name": "Percentage Change", "sub": "Express a change as a percentage", "qs": [{"v": 100, "t": 60, "code": "215a", "q": "A price rises from 250₸ to 290₸.<br>Find the percentage increase.", "a": "16%", "w": "Increase = 290 − 250 = 40₸<br>40 ÷ 250 × 100 = 16%"}, {"v": 200, "t": 60, "code": "215b", "q": "The population of a town falls from 48 000 to 45 600.<br>Find the percentage decrease.", "a": "5%", "w": "Decrease = 48 000 − 45 600 = 2 400<br>2 400 ÷ 48 000 × 100 = 5%"}, {"v": 300, "t": 120, "code": "215a", "q": "Aruzhan's test score rises from 37 marks to 52 marks.<br>Find the percentage increase, to 1 decimal place.", "a": "40.5%", "w": "Increase = 52 − 37 = 15 marks<br>15 ÷ 37 × 100 = 40.54…% ≈ 40.5%"}, {"v": 400, "t": 120, "code": "215c", "q": "A shop buys 40 T-shirts for 3 000₸ each.<br>It sells all of them for 4 200₸ each.<br>Find the percentage profit.", "a": "40%", "w": "Profit on each T-shirt = 4 200 − 3 000 = 1 200₸<br>1 200 ÷ 3 000 × 100 = 40%<br>(For all 40: 48 000 ÷ 120 000 = 40% too.)"}, {"v": 500, "t": 180, "code": "215d", "q": "A trader buys 40 phone cases and sells them as shown.<br>Find her percentage profit.<table class=\"tb\"><tr><th></th><th>Number</th><th>Price each</th></tr>\n<tr><td>Bought</td><td>40</td><td>1 500₸</td></tr>\n<tr><td>Sold</td><td>25</td><td>2 400₸</td></tr>\n<tr><td>Sold in a sale</td><td>10</td><td>1 800₸</td></tr>\n<tr><td>Damaged, not sold</td><td>5</td><td>—</td></tr></table>", "a": "30%", "w": "Cost = 40 × 1 500 = 60 000₸<br>Income = 25 × 2 400 + 10 × 1 800 = 60 000 + 18 000 = 78 000₸<br>Profit = 18 000₸, and 18 000 ÷ 60 000 × 100 = 30%"}]}, {"name": "Find the Original", "sub": "Original value, using chunking", "qs": [{"v": 100, "t": 60, "code": "222a", "q": "30% of a number is 45.<br>What is the number?", "a": "150", "w": "30% = 45, so 10% = 15<br>100% = 10 × 15 = 150"}, {"v": 200, "t": 60, "code": "222b", "q": "After a 20% increase, a price is 960₸.<br>What was the original price?", "a": "800₸", "w": "120% = 960₸, so 20% = 960 ÷ 6 = 160₸<br>100% = 5 × 160 = 800₸<svg class=\"dg\" viewBox=\"0 0 720 150\" role=\"img\" aria-label=\"Bar model of 120% split into six 20% blocks of 160 each.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"40.0\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"93.3\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#071A33\">160</text><rect x=\"146.7\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"200.0\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#071A33\">160</text><rect x=\"253.3\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"306.7\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#071A33\">160</text><rect x=\"360.0\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"413.3\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#071A33\">160</text><rect x=\"466.7\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"520.0\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#071A33\">160</text><rect x=\"573.3\" y=\"30\" width=\"106.7\" height=\"60\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"626.7\" y=\"68\" font-size=\"22\" font-weight=\"700\" fill=\"#F5F1E6\">160</text><text x=\"360\" y=\"20\" font-size=\"20\" fill=\"#C9D3E3\">120% = 960₸</text><text x=\"360\" y=\"125\" font-size=\"22\" fill=\"#F5F1E6\">Each block is 20%. The original price is 5 blocks: 800₸</text></g></svg>"}, {"v": 300, "t": 120, "code": "222c", "q": "After a 30% decrease, a jacket costs 21 000₸.<br>What was the original price?", "a": "30 000₸", "w": "100% − 30% = 70%, so 70% = 21 000₸<br>10% = 21 000 ÷ 7 = 3 000₸, so 100% = 10 × 3 000 = 30 000₸<svg class=\"dg\" viewBox=\"0 0 720 150\" role=\"img\" aria-label=\"Bar model of 100% split into ten 10% blocks of 3 000; seven blocks are 21 000.\"><g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\"><rect x=\"40.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"72.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"104.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"136.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"168.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"200.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"232.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"264.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"296.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"328.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"360.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"392.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"424.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"456.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#071A33\">3 000</text><rect x=\"488.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"520.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#F5F1E6\">3 000</text><rect x=\"552.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"584.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#F5F1E6\">3 000</text><rect x=\"616.0\" y=\"30\" width=\"64.0\" height=\"60\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"648.0\" y=\"68\" font-size=\"17\" font-weight=\"700\" fill=\"#F5F1E6\">3 000</text><text x=\"360\" y=\"20\" font-size=\"20\" fill=\"#C9D3E3\">100% = original price</text><text x=\"360\" y=\"125\" font-size=\"22\" fill=\"#F5F1E6\">The jacket now costs 7 blocks (70%) = 21 000₸</text></g></svg>"}, {"v": 400, "t": 120, "code": "223d", "q": "A 12% price increase adds 4 200₸ to the price of a bike.<br>What was the original price?", "a": "35 000₸", "w": "12% of the original = 4 200₸<br>Original = 4 200 ÷ 0.12 = 35 000₸<br>(Or: 4% = 1 400₸, so 100% = 25 × 1 400 = 35 000₸)"}, {"v": 500, "t": 180, "code": "222b", "q": "Aliya's salary rises by 12.5% to 315 000₸.<br>Find her salary before the rise.<br><span class='hint'>No calculator. Hint: 12.5% = <span class=\"fr\"><span>1</span><span>8</span></span></span>", "a": "280 000₸", "w": "The new salary is 112.5% = <span class=\"fr\"><span>9</span><span>8</span></span> of the old salary.<br><span class=\"fr\"><span>1</span><span>8</span></span> = 315 000 ÷ 9 = 35 000₸<br>Old salary = 8 × 35 000 = 280 000₸"}]}, {"name": "Reverse Multipliers", "sub": "Original value, using decimal multipliers", "qs": [{"v": 100, "t": 60, "code": "223a", "q": "64% of a number is 179.2.<br>Use a multiplier to find the number.", "a": "280", "w": "64% → 0.64<br>Number × 0.64 = 179.2<br>Number = 179.2 ÷ 0.64 = 280"}, {"v": 200, "t": 60, "code": "223b", "q": "After a 7% increase, an electricity bill is 32 100₸.<br>What was the bill before the increase?", "a": "30 000₸", "w": "Multiplier for +7% = 1.07<br>Original = 32 100 ÷ 1.07 = 30 000₸"}, {"v": 300, "t": 120, "code": "223c", "q": "After an 18% fall in value, a laptop is worth 237 800₸.<br>What was it worth before?", "a": "290 000₸", "w": "Multiplier for −18% = 0.82<br>Original = 237 800 ÷ 0.82 = 290 000₸"}, {"v": 400, "t": 120, "code": "223e", "q": "After a 20% increase, a price is 9 000₸.<br>How much was the increase?", "a": "1 500₸", "w": "Original = 9 000 ÷ 1.2 = 7 500₸<br>Increase = 9 000 − 7 500 = 1 500₸"}, {"v": 500, "t": 180, "code": "223f", "q": "A price is reduced by 24%.<br>The reduction is 3 600₸.<br>Find the new price.", "a": "11 400₸", "w": "24% of the original = 3 600₸, so original = 3 600 ÷ 0.24 = 15 000₸<br>New price = 15 000 × 0.76 = 11 400₸<br>(or 15 000 − 3 600 = 11 400₸)"}]}, {"name": "No Calculator", "sub": "Solve problems without a calculator", "qs": [{"v": 100, "t": 60, "code": "130i", "q": "In a class of 30 students, 40% walk to school and 30% come by bus.<br>The rest come by car. How many come by car?<svg class=\"dg\" viewBox=\"0 0 720 130\" role=\"img\" aria-label=\"A bar for 30 students split into walk 40%, bus 30% and car, the rest.\">\n<g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\">\n<text x=\"360\" y=\"22\" font-size=\"22\" fill=\"#C9D3E3\">30 students</text>\n<rect x=\"40\" y=\"34\" width=\"256\" height=\"64\" fill=\"#3B6FB6\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"168\" y=\"74\" font-size=\"24\" font-weight=\"700\" fill=\"#F5F1E6\">Walk 40%</text>\n<rect x=\"296\" y=\"34\" width=\"192\" height=\"64\" fill=\"#5E8FD0\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"392\" y=\"74\" font-size=\"24\" font-weight=\"700\" fill=\"#071A33\">Bus 30%</text>\n<rect x=\"488\" y=\"34\" width=\"192\" height=\"64\" fill=\"#E8C24A\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"584\" y=\"74\" font-size=\"24\" font-weight=\"700\" fill=\"#071A33\">Car ?</text>\n</g></svg>", "a": "9 students", "w": "40% + 30% = 70%, so 30% come by car.<br>10% of 30 = 3, so 30% = 9 students"}, {"v": 200, "t": 60, "code": "130j", "q": "Work out <span class=\"fr\"><span>3</span><span>5</span></span> of 80 + 15% of 120", "a": "66", "w": "<span class=\"fr\"><span>3</span><span>5</span></span> of 80: 80 ÷ 5 = 16, then 3 × 16 = 48<br>15% of 120: 10% = 12 and 5% = 6, so 18<br>48 + 18 = 66"}, {"v": 300, "t": 120, "code": "220b", "q": "A cinema ticket costs 2 400₸. Students get 15% off.<br>How much do 4 student tickets cost?", "a": "8 160₸", "w": "10% = 240₸ and 5% = 120₸, so 15% = 360₸<br>One ticket = 2 400 − 360 = 2 040₸<br>4 tickets = 4 × 2 040 = 8 160₸"}, {"v": 400, "t": 120, "code": "220c", "q": "The same T-shirt is on sale in two shops.<br>Shop A: 2 000₸ with 30% off.<br>Shop B: 1 600₸ with 10% off.<br>Which shop is cheaper, and by how much?", "a": "Shop A, by 40₸", "w": "Shop A: 30% of 2 000 = 600, so 1 400₸<br>Shop B: 10% of 1 600 = 160, so 1 440₸<br>1 440 − 1 400 = 40₸"}, {"v": 500, "t": 180, "code": "220b", "q": "Daniyar buys 3 notebooks for 450₸ each and a pen for 600₸.<br>He has a voucher for 20% off the total.<br>He pays with a 5 000₸ note. How much change does he get?", "a": "3 440₸", "w": "Total = 3 × 450 + 600 = 1 950₸<br>20% of 1 950 = 390₸, so he pays 1 560₸<br>Change = 5 000 − 1 560 = 3 440₸"}]}, {"name": "Calculator &amp; Simple Interest", "sub": "Calculator problems and simple interest", "qs": [{"v": 100, "t": 60, "code": "219i", "q": "208 of the 640 students in a school have a pet.<br>What percentage of the students have a pet?", "a": "32.5%", "w": "208 ÷ 640 × 100 = 32.5%"}, {"v": 200, "t": 60, "code": "219e", "q": "250 000₸ is invested at 4% simple interest per year for 3 years.<br>How much interest is earned?", "a": "30 000₸", "w": "Interest each year = 4% of 250 000 = 10 000₸<br>3 years: 3 × 10 000 = 30 000₸"}, {"v": 300, "t": 120, "code": "219f", "q": "With simple interest, 80 000₸ grows to 92 000₸ in 5 years.<br>What is the annual interest rate?", "a": "3% per year", "w": "Total interest = 92 000 − 80 000 = 12 000₸<br>Each year = 12 000 ÷ 5 = 2 400₸<br>2 400 ÷ 80 000 × 100 = 3%"}, {"v": 400, "t": 120, "code": "219g", "q": "150 000₸ is invested at 6% simple interest per year.<br>How many years does it take to grow to 186 000₸?", "a": "4 years", "w": "Interest needed = 186 000 − 150 000 = 36 000₸<br>Interest each year = 6% of 150 000 = 9 000₸<br>36 000 ÷ 9 000 = 4 years"}, {"v": 500, "t": 180, "code": "219h, 221c", "q": "A phone costs 320 000₸. Askar pays a 25% deposit.<br>A 6% charge is added to the rest, which he pays in 12 equal monthly payments.<br>How much is each monthly payment?", "a": "21 200₸", "w": "Rest = 320 000 × 0.75 = 240 000₸<br>With the 6% charge: 240 000 × 1.06 = 254 400₸<br>Each payment = 254 400 ÷ 12 = 21 200₸"}]}, {"name": "Compound Interest", "sub": "Repeated change and compound interest", "qs": [{"v": 100, "t": 60, "code": "359a", "q": "1 000₸ is invested for 2 years at 10% per year.<br>How much more do you get with compound interest than with simple interest?", "a": "10₸ more", "w": "Simple: 1 000 + 2 × 100 = 1 200₸<br>Compound: 1 000 × 1.1<sup>2</sup> = 1 210₸<br>Compound gives 10₸ more: interest is earned on the interest."}, {"v": 200, "t": 60, "code": "359b", "q": "40 000₸ is invested at 5% compound interest per year.<br>How much is it worth after 3 years?", "a": "46 305₸", "w": "40 000 × 1.05<sup>3</sup> = 40 000 × 1.157625 = 46 305₸"}, {"v": 300, "t": 120, "code": "359c", "q": "A car worth 6 000 000₸ loses 12% of its value every year.<br>What is it worth after 3 years?", "a": "4 088 832₸", "w": "Multiplier = 0.88<br>6 000 000 × 0.88<sup>3</sup> = 6 000 000 × 0.681472 = 4 088 832₸"}, {"v": 400, "t": 120, "code": "359d", "q": "A price rises by 10%, then falls by 20%, then rises by 25%.<br>What is the overall percentage change?", "a": "A 10% increase", "w": "1.1 × 0.8 × 1.25 = 1.1, so the overall change is +10%.<svg class=\"dg\" viewBox=\"0 0 760 120\" role=\"img\" aria-label=\"Multipliers chain: times 1.1, times 0.8, times 1.25 gives times 1.1 overall.\">\n<g font-family=\"Source Sans 3, Arial, sans-serif\" text-anchor=\"middle\" font-weight=\"700\">\n<circle cx=\"70\" cy=\"60\" r=\"34\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"70\" y=\"68\" font-size=\"24\" fill=\"#F5F1E6\">100</text>\n<circle cx=\"270\" cy=\"60\" r=\"34\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" font-size=\"24\" fill=\"#F5F1E6\">110</text>\n<circle cx=\"470\" cy=\"60\" r=\"34\" fill=\"#163B72\" stroke=\"#F5F1E6\" stroke-width=\"2\"/><text x=\"470\" y=\"68\" font-size=\"24\" fill=\"#F5F1E6\">88</text>\n<circle cx=\"670\" cy=\"60\" r=\"34\" fill=\"#E8C24A\"/><text x=\"670\" y=\"68\" font-size=\"24\" fill=\"#071A33\">110</text>\n<g fill=\"#E8C24A\" font-size=\"22\"><text x=\"170\" y=\"40\">× 1.1</text><text x=\"370\" y=\"40\">× 0.8</text><text x=\"570\" y=\"40\">× 1.25</text></g>\n<g stroke=\"#E8C24A\" stroke-width=\"3\"><line x1=\"108\" y1=\"60\" x2=\"226\" y2=\"60\"/><line x1=\"308\" y1=\"60\" x2=\"426\" y2=\"60\"/><line x1=\"508\" y1=\"60\" x2=\"626\" y2=\"60\"/></g>\n<g fill=\"#E8C24A\"><path d=\"M232 60 l-12 -7 v14z\"/><path d=\"M432 60 l-12 -7 v14z\"/><path d=\"M632 60 l-12 -7 v14z\"/></g>\n</g></svg>"}, {"v": 500, "t": 180, "code": "359f", "q": "Aruzhan invests 500 000₸ for 4 years. Which account gives her more money, and by how much?<table class=\"tb\"><tr><th>Account</th><th>Interest</th></tr>\n<tr><td>Account A</td><td>4.5% compound interest per year</td></tr>\n<tr><td>Account B</td><td>5% simple interest per year</td></tr></table>", "a": "Account B, by 3 740.70₸", "w": "A: 500 000 × 1.045<sup>4</sup> = 596 259.30₸<br>B: interest = 4 × 25 000 = 100 000₸, so 600 000₸<br>600 000 − 596 259.30 = 3 740.70₸. Here simple interest wins, because 5% is a higher rate."}]}], "final": {"v": "Final", "t": 180, "code": "223b, 215a, 359a, 359b", "q": "Madi's savings account pays 10% compound interest per year.<br>After 2 years he has 968 000₸.<ol type='a'><li>How much did he invest?</li><li>By what percentage did his money grow in total?</li><li>How much more is this than 10% simple interest would give?</li></ol>", "a": "(a) 800 000₸ &nbsp; (b) 21% &nbsp; (c) 8 000₸", "w": "(a) 968 000 ÷ 1.1<sup>2</sup> = 968 000 ÷ 1.21 = 800 000₸<br>(b) 1.1<sup>2</sup> = 1.21, so the total growth is 21%<br>(c) Simple: 800 000 + 2 × 80 000 = 960 000₸; 968 000 − 960 000 = 8 000₸"}};
+const VALUES = [100, 200, 300, 400, 500];
+const KEY = "y9-percentages-jeopardy-v1";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function fresh() { return { teams: [1, 2, 3, 4].map((n) => ({ name: "Team " + n, score: 0 })), played: {}, sound: true, final: null }; }
+let S = (() => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : fresh(); } catch (e) { return fresh(); } })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ---------- board ---------- */
+function renderBoard() {
+  let h = DATA.cats.map((c) => `<div class="chead"><b>${c.name}</b><span>${c.sub}</span></div>`).join("");
+  VALUES.forEach((v, r) => {
+    DATA.cats.forEach((c, ci) => {
+      const id = ci + "-" + r, p = !!S.played[id];
+      h += `<button class="tile ${p ? "played" : ""}" data-c="${ci}" data-r="${r}" aria-label="${esc(c.name.replace(/&amp;/g, "&"))} for ${v}${p ? ", played" : ""}">${v}</button>`;
+    });
+  });
+  $("#board").innerHTML = h;
+}
+function renderTeams() {
+  $("#teams").innerHTML = S.teams.map((t, i) => `<div class="team">
+      <input id="tname${i}" data-i="${i}" value="${esc(t.name)}" aria-label="Team ${i + 1} name" maxlength="24">
+      <button class="rm" data-rm="${i}" title="Remove this team" aria-label="Remove ${esc(t.name)}" ${S.teams.length <= 2 ? "hidden" : ""}>×</button>
+      <div class="sc ${t.score < 0 ? "neg" : ""}">${t.score}</div>
+      <div class="pm"><button data-add="${i}" data-amt="-100" aria-label="Take 100 from ${esc(t.name)}">−100</button><button data-add="${i}" data-amt="100" aria-label="Give 100 to ${esc(t.name)}">+100</button></div>
+    </div>`).join("") + (S.teams.length < 8 ? `<button class="addteam" id="addTeam">+ Add team</button>` : "");
+}
+function render() { renderBoard(); renderTeams(); $("#soundBtn").textContent = "Sound: " + (S.sound ? "on" : "off"); $("#soundBtn").setAttribute("aria-pressed", S.sound); }
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(freqs) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.connect(g); g.connect(AC.destination); const t0 = AC.currentTime + k * 0.3; g.gain.setValueAtTime(.22, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .28); o.start(t0); o.stop(t0 + .3); });
+  } catch (e) {}
+}
+
+/* ---------- timer ---------- */
+let T = { total: 60, left: 60, running: false, end: 0, iv: null };
+function tStart(total) { T.total = total; T.left = total; tRun(); }
+function tRun() { clearInterval(T.iv); T.running = true; T.end = Date.now() + T.left * 1000; T.iv = setInterval(tTick, 200); tDraw(); }
+function tPause() { if (!T.running) { if (T.left > 0) tRun(); return; } T.running = false; clearInterval(T.iv); T.left = Math.max(0, (T.end - Date.now()) / 1000); tDraw(); }
+function tStop() { T.running = false; clearInterval(T.iv); }
+function tTick() { T.left = Math.max(0, (T.end - Date.now()) / 1000); if (T.left <= 0) { tStop(); beep([880, 880, 660]); } tDraw(); }
+function tDraw() {
+  const el = $("#timer"), s = Math.ceil(T.left);
+  if (s <= 0) { el.textContent = "Time's up"; el.className = "timer up"; $("#pauseBtn").textContent = "Pause"; return; }
+  el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  el.className = "timer" + (s <= 10 ? " low" : "") + (T.running ? "" : " paused");
+  $("#pauseBtn").textContent = T.running ? "Pause" : "Resume";
+}
+
+/* ---------- question screen ---------- */
+let cur = null; // {c, r} or "final"
+let lastFocus = null;
+function openQ(ci, r) {
+  const c = DATA.cats[ci], q = c.qs[r];
+  cur = { c: ci, r, answered: false, awarded: {} };
+  S.played[ci + "-" + r] = true; save(); renderBoard();
+  lastFocus = document.activeElement;
+  $("#qcat").innerHTML = `${c.name} · ${q.v}<small>${Math.round(q.t / 60)} min</small>`;
+  $("#qbody").innerHTML = `<div class="qtext">${q.q}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="showA">Show answer</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  $("#qs").hidden = false; tStart(q.t); $("#showA").focus(); fitCheck();
+}
+function awardHtml(val) {
+  return `<div class="award"><h3>Award ${val} points</h3>` + S.teams.map((t, i) =>
+    `<div class="arow"><span>${esc(t.name)}</span><button class="plus" data-aw="${i}" data-amt="${val}">+${val}</button><button class="minus" data-aw="${i}" data-amt="${-val}">−${val}</button></div>`).join("") + `</div>`;
+}
+function showAnswer() {
+  if (!cur || cur.answered) return;
+  if (cur === "final" || cur.final) return finalAnswer();
+  cur.answered = true;
+  const q = DATA.cats[cur.c].qs[cur.r];
+  $("#qbody").insertAdjacentHTML("beforeend", `<div class="ans"><div><div class="big">${q.a}</div><div class="work">${q.w}</div><div class="code">Curriculum code: ${q.code}</div></div>${awardHtml(q.v)}</div>`);
+  $("#showA").remove();
+  fitCheck();
+}
+function closeQ() {
+  tStop(); $("#qs").hidden = true; cur = null; render();
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+function fitCheck() {
+  // Shrink the question text a little if the screen would overflow (keeps everything on one screen).
+  const b = $("#qbody"), t = b.querySelector(".qtext");
+  if (!t) return;
+  t.style.fontSize = "";
+  let k = 1;
+  while (b.scrollHeight > b.clientHeight + 2 && k > 0.6) { k -= 0.05; t.style.fontSize = `calc(${k} * clamp(1.5rem, 3.1vw, 3rem))`; const w = b.querySelector(".work"); if (w) w.style.fontSize = `calc(${Math.max(k, 0.75)} * clamp(1.05rem, 1.75vw, 1.6rem))`; }
+}
+
+/* ---------- final ---------- */
+function openFinal() {
+  lastFocus = document.activeElement;
+  cur = { final: true, stage: "wager", done: {} };
+  S.final = S.final || { wagers: S.teams.map(() => 0) };
+  $("#qcat").innerHTML = `Final question<small>3 min · wagers</small>`;
+  $("#timer").textContent = ""; $("#timer").className = "timer";
+  $("#qbody").innerHTML = `<div class="flead">Final Jeopardy</div><div class="fsub">Topic: <b>Reverse percentages and compound interest</b>. Each team writes down a wager — up to its current score.</div>
+    <div class="wagers">${S.teams.map((t, i) => `<label class="wager" for="wg${i}"><b>${esc(t.name)}</b><small>Score ${t.score} · max wager ${Math.max(0, t.score)}</small><input id="wg${i}" type="number" min="0" max="${Math.max(0, t.score)}" step="50" value="${Math.min(S.final.wagers[i] || 0, Math.max(0, t.score))}"></label>`).join("")}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="revealF">Lock wagers and show the question</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  $("#qs").hidden = false; tStop();
+}
+function revealFinal() {
+  S.final.wagers = S.teams.map((t, i) => { const v = Math.round(+($("#wg" + i).value) || 0); return Math.max(0, Math.min(v, Math.max(0, t.score))); });
+  save(); cur.stage = "q";
+  $("#qbody").innerHTML = `<div class="qtext">${DATA.final.q}</div>`;
+  $("#qfoot").innerHTML = `<button class="bigbtn" id="showA">Show answer</button><button class="bigbtn ghost" id="backB">Back to board</button>`;
+  tStart(DATA.final.t); $("#showA").focus(); fitCheck();
+}
+function finalAnswer() {
+  if (cur.stage !== "q") return;
+  cur.stage = "a";
+  const f = DATA.final;
+  $("#qbody").insertAdjacentHTML("beforeend", `<div class="ans"><div><div class="big">${f.a}</div><div class="work">${f.w}</div><div class="code">Curriculum codes: ${f.code}</div></div>
+    <div class="award"><h3>Correct or not?</h3>${S.teams.map((t, i) => `<div class="arow"><span>${esc(t.name)} (${S.final.wagers[i]})</span><button class="plus" data-fw="${i}" data-ok="1">Right</button><button class="minus" data-fw="${i}" data-ok="0">Wrong</button></div>`).join("")}</div></div>`);
+  $("#showA").remove(); fitCheck();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("tile")) return openQ(+b.dataset.c, +b.dataset.r);
+  if (b.dataset.add != null) { S.teams[+b.dataset.add].score += +b.dataset.amt; save(); renderTeams(); return; }
+  if (b.dataset.rm != null) { if (S.teams.length > 2) { S.teams.splice(+b.dataset.rm, 1); save(); renderTeams(); } return; }
+  if (b.id === "addTeam") { if (S.teams.length < 8) { S.teams.push({ name: "Team " + (S.teams.length + 1), score: 0 }); save(); renderTeams(); } return; }
+  if (b.id === "showA") return showAnswer();
+  if (b.id === "backB") return closeQ();
+  if (b.id === "revealF") return revealFinal();
+  if (b.dataset.aw != null) {
+    S.teams[+b.dataset.aw].score += +b.dataset.amt; save();
+    b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 400);
+    b.textContent = (+b.dataset.amt > 0 ? "+" : "−") + Math.abs(+b.dataset.amt) + " ✓"; setTimeout(() => (b.textContent = (+b.dataset.amt > 0 ? "+" : "−") + Math.abs(+b.dataset.amt)), 900);
+    return;
+  }
+  if (b.dataset.fw != null) {
+    const i = +b.dataset.fw; if (cur.done[i]) return;
+    cur.done[i] = true; S.teams[i].score += (b.dataset.ok === "1" ? 1 : -1) * (S.final.wagers[i] || 0); save();
+    b.parentElement.querySelectorAll("button").forEach((x) => x.classList.add("done"));
+    b.textContent += " ✓"; return;
+  }
+});
+document.addEventListener("input", (e) => { if (e.target.matches(".team input")) { S.teams[+e.target.dataset.i].name = e.target.value || "Team"; save(); } });
+document.addEventListener("change", (e) => { if (e.target.matches(".team input")) renderTeams(); });
+document.addEventListener("keydown", (e) => {
+  if ($("#qs").hidden) return;
+  const typing = e.target.matches("input");
+  if (e.key === "Escape") { e.preventDefault(); return closeQ(); }
+  if (typing) return;
+  if (e.key === " ") { e.preventDefault(); if (!cur || cur.final && cur.stage === "wager") return; return tPause(); }
+  if (e.key === "a" || e.key === "A") { e.preventDefault(); return showAnswer(); }
+});
+$("#pauseBtn").onclick = () => { if (cur && !(cur.final && cur.stage === "wager")) tPause(); };
+$("#restartBtn").onclick = () => { if (cur && !(cur.final && cur.stage === "wager")) tStart(T.total); };
+$("#finalBtn").onclick = openFinal;
+$("#soundBtn").onclick = () => { S.sound = !S.sound; save(); render(); if (S.sound) beep([660]); };
+$("#fsBtn").onclick = () => {
+  try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); } catch (e) {}
+};
+document.addEventListener("fullscreenchange", () => { $("#fsBtn").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; });
+let newArm = null;
+$("#newBtn").onclick = () => {
+  const b = $("#newBtn");
+  if (!newArm) { b.textContent = "Click again to reset"; b.classList.add("warn"); newArm = setTimeout(() => { newArm = null; b.textContent = "New game"; b.classList.remove("warn"); }, 3000); return; }
+  clearTimeout(newArm); newArm = null; b.textContent = "New game"; b.classList.remove("warn");
+  const names = S.teams.map((t) => t.name), snd = S.sound;
+  S = fresh(); S.sound = snd; S.teams = names.map((n) => ({ name: n, score: 0 })); save(); render();
+};
+window.addEventListener("resize", () => { if (!$("#qs").hidden) fitCheck(); });
+render();
+</script>
+
+</body></html>

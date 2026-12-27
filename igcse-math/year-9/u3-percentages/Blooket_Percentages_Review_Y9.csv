@@ -1,0 +1,33 @@
+"Blooket
+Import Template",,,,,,,
+Question #,Question Text,Answer 1,Answer 2,"Answer 3
+(Optional)","Answer 4
+(Optional)","Time Limit (sec)
+(Max: 300 seconds)","Correct Answer(s)
+(Only include Answer #)"
+1,Is it realistic to do the Percentage Banco-2 homework (10 questions) properly in 5 minutes? (see picture),"No: 30 seconds a question is not enough to read, work out and check","Yes, if I only write the answers","Yes, if I copy from a friend or an app","Yes, every question is easy",45,1
+2,Reflection: what can happen if homework is done this way?,"I don't really learn it, and it shows in the test",My teacher can't see what I need help with,Mistakes turn into habits,Nothing: homework doesn't matter,60,"1,2,3"
+3,"Roberto: Coupon A = 18% off the accommodation. Coupon B = 12.5% off the total cost of the accommodation and the flights. Accommodation $1600, flights $800. He can only use one coupon. Which coupon should he use and how much more does he save?","Coupon B, $12 more","Coupon A, $12 more","Coupon B, $300 more","Coupon A, $288 more",90,1
+4,"Malik is planning a birthday party for 25 children. Swimming Party: £320 for 20 children, £7.25 for each additional child, special offer 1/3 off the total cost. Adventure Centre Party: £13.60 per child, 15% off the total cost for groups of more than 20 children. Give the costs of the two parties.","Swimming £356.25, Adventure £340","Swimming £237.50, Adventure £289","Swimming £237.50, Adventure £340","Swimming £118.75, Adventure £289",120,2
+5,"Mobile phones sold: Jan 70, Feb 64, Mar 73, Apr 85, May 91. Work out the percentage increase in the number of mobile phones sold from April to May. Give your answer correct to 3 significant figures.",7.06%,7.05%,6.00%,6.59%,60,1
+6,"A worker received a 10% pay increase in 2017 and a further 10% pay increase in 2018. The worker says: Over these two years, my pay increased by 10% + 10% = 20%. The worker is incorrect. Work out the correct percentage increase.",11%,121%,21%,20%,45,3
+7,"[IMC 2000 Q20] The populations of five cities A, B, C, D, E in 1988 and 1998 are shown on these scales (see picture). Which of the five cities showed the largest percentage increase in population from 1988 to 1998?",D,A,C,E,90,3
+8,A bus fare rises from 200₸ to 250₸. Find the percentage increase.,125%,20%,50%,25%,30,4
+9,A TV is reduced from 250 000₸ to 200 000₸. Find the percentage decrease.,25%,20%,80%,50%,30,2
+10,Increase 45 000₸ by 12%.,45 540₸,39 600₸,5 400₸,50 400₸,30,4
+11,Which multiplier decreases an amount by 7%?,0.07,1.07,0.3,0.93,20,4
+12,"A price rises by 20%, then the new price falls by 20%. What is the overall change?",40% decrease,4% decrease,4% increase,No change,45,2
+13,"After a 25% increase, a jacket costs 30 000₸. What was the original price?",24 000₸,37 500₸,22 500₸,40 000₸,45,1
+14,"In a 15% sale, a phone costs 170 000₸. What was the price before the sale?",185 000₸,200 000₸,144 500₸,195 500₸,45,2
+15,"After a 6% rise, rent in Astana is 159 000₸ a month. What was the rent before?",153 000₸,150 000₸,149 460₸,168 540₸,45,2
+16,"After a 30% discount, a price is 840₸. Which calculation finds the original price?",840 ÷ 0.3,840 × 1.3,840 × 0.7,840 ÷ 0.7,30,4
+17,A trader buys a carpet for 80 000₸ and sells it for 100 000₸. Find the percentage profit.,20%,25%,125%,80%,30,2
+18,A shop sells a bike for 69 000₸ and makes a 15% profit. What did the shop pay for it?,54 000₸,60 000₸,58 650₸,79 350₸,45,2
+19,Aibek buys a scooter for 50 000₸ and sells it for 42 000₸. Find the percentage loss.,19.05%,84%,16%,8%,45,3
+20,"A shop sells two phones for 120 000₸ each: 20% profit on one, 20% loss on the other. Overall?",Profit of 10 000₸,Loss of 4 800₸,No profit or loss,Loss of 10 000₸,90,4
+21,200 000₸ is invested at 10% compound interest per year. How much after 2 years?,244 200₸,242 000₸,240 000₸,220 000₸,45,2
+22,Which formula gives the value of P after n years at r% compound interest?,P × (1 + nr/100),P + (1 + r)ⁿ,P × r × n ÷ 100,P × (1 + r/100)ⁿ,30,4
+23,A car worth 8 000 000₸ loses 15% of its value each year. What is it worth after 2 years?,5 920 000₸,6 800 000₸,5 780 000₸,5 600 000₸,60,3
+24,500 000₸ earns 12% compound interest per year for 3 years. How much interest is earned?,202 464₸,702 464₸,180 000₸,168 000₸,60,1
+25,"For one year, which is better: 12% per year, or 1% per month compound interest?",12% per year,They are exactly the same,1% per month (about 12.68% a year),You cannot tell,45,3
+26,100 000₸ is invested at 8% compound interest. After how many whole years does it first double?,8,10,9,12.5,60,2

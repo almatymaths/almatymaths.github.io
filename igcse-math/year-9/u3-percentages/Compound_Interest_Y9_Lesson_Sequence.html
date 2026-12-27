@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest — Year 9 Lesson Sequence</title>
+<style>
+  :root { --navy:#0A2240; --green:#00A17B; --gold:#B08900; --bg:#F5F5F2; --card:#FFFFFF; --border:#D8D8D2; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: #1a2035; margin: 0; padding: 0 0 80px 0; font-size: 15px; line-height: 1.55; }
+  header.page-header { background: var(--navy); color: white; padding: 26px 4vw 20px 4vw; position: sticky; top: 0; z-index: 20; }
+  header.page-header h1 { margin: 0 0 4px 0; font-size: 1.5rem; }
+  header.page-header .sub { font-size: 0.85rem; color: #C9D3DE; margin: 2px 0 14px 0; max-width: 1050px; }
+  nav.jump { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav.jump a { color: white; background: rgba(255,255,255,0.12); text-decoration: none; padding: 5px 14px; border-radius: 14px; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+  nav.jump a:hover, nav.jump a:focus-visible { background: rgba(255,255,255,0.28); outline: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 4vw; }
+  section.lesson { padding-top: 26px; margin-top: 30px; border-top: 3px solid var(--navy); scroll-margin-top: 150px; }
+  section.lesson h2 { color: var(--navy); font-size: 1.35rem; margin: 0 0 14px 0; }
+  h3 { color: var(--navy); font-size: 1.05rem; border-bottom: 2px solid var(--navy); padding-bottom: 4px; margin: 28px 0 12px 0; }
+  p { margin: 0 0 12px 0; max-width: 80ch; }
+  ul, ol { margin: 0 0 14px 0; padding-left: 22px; max-width: 80ch; }
+  li { margin-bottom: 6px; }
+  a { color: #1b5fa8; }
+  .table-wrap { overflow-x: auto; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  th { background: #1b3560; color: white; padding: 8px 10px; font-size: 0.8rem; text-align: left; border: 1px solid var(--navy); vertical-align: top; }
+  td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; font-size: 0.88rem; }
+  tbody tr:nth-child(even) td { background: #FAFAF7; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.key { font-weight: 700; color: var(--navy); background: #EFEFEA !important; white-space: nowrap; }
+  .task { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--navy); border-radius: 4px; padding: 14px 18px; margin: 0 0 14px 0; }
+  .task p:last-child, .task ol:last-child { margin-bottom: 0; }
+  .task .label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .note { font-size: 0.86rem; color: #444; background: #FBF6E3; border: 1px solid #EAD98C; border-radius: 4px; padding: 9px 13px; margin: 10px 0 16px 0; max-width: none; }
+  .goals-box { background: #EFF6F3; border-left: 5px solid var(--green); border-radius: 4px; padding: 14px 18px; margin: 18px 0 8px 0; }
+  .goals-box h3 { margin: 0 0 8px 0; color: #0a5c1f; border: none; padding: 0; }
+  .goals-box p:last-child { margin-bottom: 0; }
+  .eq { background: var(--navy); color: white; border-radius: 4px; padding: 18px 22px; margin: 14px 0; font-size: 1.08rem; line-height: 1.5; }
+  .eq b { color: #E8C85A; }
+  details { background: #EFF6F3; border: 1px solid #BFE0D3; border-radius: 4px; margin: 8px 0 16px 0; }
+  details summary { cursor: pointer; padding: 9px 14px; font-weight: 700; color: #0a5c1f; }
+  details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  details .inner { padding: 4px 16px 12px 16px; }
+  .result { font-weight: 700; color: var(--navy); }
+  footer.page-footer { max-width: 1100px; margin: 40px auto 0 auto; padding: 0 4vw; font-size: 0.75rem; color: #777; }
+  @media print {
+    header.page-header { position: static; }
+    nav.jump { display: none; }
+    details { break-inside: avoid; }
+    section.lesson { break-before: page; }
+    section.lesson:first-of-type { break-before: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Compound Interest — Year 9 Lesson Sequence</h1>
+  <div class="sub">Three lessons linking LTP Unit 3 (Percentages: repeated percentage change, simple and compound interest) to Unit 4 (Maths and money: comparing savings and borrowing). Lesson 3 is the Barrow programme lesson.</div>
+  <nav class="jump"><a href="#overview">Overview</a><a href="#l1">Lesson 1</a><a href="#l2">Lesson 2</a><a href="#l3">Lesson 3</a></nav>
+</header>
+
+<main>
+
+<section id="overview" class="lesson">
+  <h2>Sequence overview</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Lesson</th><th>Focus</th><th>Main resources</th></tr></thead>
+    <tbody>
+      <tr><td class="key">1</td><td>Compound interest: introduction</td><td>Warm-up, open question, Compound Percentage Change PPTX, Same Answer Different Route partner activity, Napkin Finance jigsaw, exit ticket</td></tr>
+      <tr><td class="key">2</td><td>Compound interest: problem solving</td><td>Compound Percentage Change PPTX (continued), problems 7.7.15 and 7.7.16</td></tr>
+      <tr><td class="key">3</td><td>Compound interest in real life (Barrow programme)</td><td>iPhone 18 Pro case study, essential question</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="eq"><b>Essential question for the sequence:</b> The same mathematics that grows savings also grows debt. Who benefits most from compound interest: the person who understands it, or the bank?</div>
+
+  <div class="goals-box">
+    <h3>By the end of the sequence, students can</h3>
+    <ul>
+      <li>Use a single multiplier raised to a power to calculate compound interest, and explain why it differs from simple interest.</li>
+      <li>Work backwards from a final amount to find a starting amount or a rate.</li>
+      <li>Compare two real financial options and justify which is better, and by how much.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="l1" class="lesson">
+  <h2>Lesson 1: Compound interest introduction</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Phase</th><th>Activity</th></tr></thead>
+    <tbody>
+      <tr><td class="key">Warm-up</td><td>What is 20% of 30% of 40% of £50?</td></tr>
+      <tr><td class="key">Open question</td><td>Deposit problem below, before any teaching</td></tr>
+      <tr><td class="key">Teaching</td><td>Compound Percentage Change PPTX (teacher selects slides)</td></tr>
+      <tr><td class="key">Activity</td><td>Same Answer, Different Route: Percentages partner activity</td></tr>
+      <tr><td class="key">Jigsaw</td><td>Napkin Finance reading in groups of 4</td></tr>
+      <tr><td class="key">Exit ticket</td><td>Simple deposit problem</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Warm-up</h3>
+  <div class="task"><p>What is 20% of 30% of 40% of £50? Solve in your head.</p></div>
+  <details>
+    <summary>Show answer</summary>
+    <div class="inner"><p>0.2 × 0.3 × 0.4 × 50 = <span class="result">£1.20</span>. Draw out that the order does not matter and that percentages of percentages multiply, which is the idea behind compound interest.</p></div>
+  </details>
+
+  <h3>Open question (start of main lesson)</h3>
+  <div class="task"><p>You deposit $1 000 in a bank account with an annual interest rate (nominal rate) of 20%. How much will you have in 5 years?</p></div>
+  <p>Give students 2–3 minutes alone, then ask: <i>What else would you need to know to give one exact answer?</i> Collect answers on the board without judging them.</p>
+  <details>
+    <summary>Show possible answers</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Assumption</th><th>Calculation</th><th class="num">Amount after 5 years</th></tr></thead>
+        <tbody>
+          <tr><td>Simple interest</td><td>1 000 + 5 × 200</td><td class="num">$2 000.00</td></tr>
+          <tr><td>Compound interest, added once a year</td><td>1 000 × 1.2<sup>5</sup></td><td class="num">$2 488.32</td></tr>
+          <tr><td>Compound interest, added every month</td><td>1 000 × (1 + 0.2/12)<sup>60</sup></td><td class="num">$2 695.97</td></tr>
+        </tbody>
+      </table></div>
+      <p>Key vocabulary to draw out: deposit, interest rate, nominal rate, per annum, simple interest, compound interest. Return to the monthly row in Lesson 3.</p>
+    </div>
+  </details>
+
+  <h3>Teaching: Compound Percentage Change PPTX</h3>
+  <p>Suggested slides for this lesson (choose as needed): 2 Prerequisite knowledge check, 3 Calculating interest over time, 4 Compound vs simple interest, 5 Compound interest table, 6–7 Compound interest formula, 8 Worked example.</p>
+
+  <h3>Activity: Same Answer, Different Route</h3>
+  <p>Students complete the partner table in pairs. Rows 7 and 9 link back to the teaching: +10% then −10% does not return to the start, and 5% compound interest for 2 years is not the same as 10%.</p>
+
+  <h3>Jigsaw reading</h3>
+  <p>Students find the four links in Teams: <b>Year 9 › Mathematics › SAM</b>.</p>
+  <ol>
+    <li>Groups of 4. Each student reads a different article (1–4).</li>
+    <li>Each student answers the questions for their article.</li>
+    <li>Each student explains their article to the group in about 2 minutes.</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Student</th><th>Article</th><th>Questions</th></tr></thead>
+    <tbody>
+      <tr><td class="key">1</td><td><a href="https://napkinfinance.com/napkin/compound-interest-definition/" target="_blank" rel="noopener">Compound Interest</a></td><td>What does "interest on interest" mean? Explain the doubling-penny example. Which three things make compounding faster? What is the rule of 72?</td></tr>
+      <tr><td class="key">2</td><td><a href="https://napkinfinance.com/napkin/banking-system/" target="_blank" rel="noopener">Banking System</a></td><td>What do banks do with the money people deposit? How does a bank make money? Why does a bank pay you interest at all?</td></tr>
+      <tr><td class="key">3</td><td><a href="https://napkinfinance.com/napkin/interest-rate/" target="_blank" rel="noopener">Interest Rate</a></td><td>What is an interest rate? What makes rates go up or down? Why is the rate for borrowing higher than the rate for saving?</td></tr>
+      <tr><td class="key">4</td><td><a href="https://napkinfinance.com/napkin/definition-interest/" target="_blank" rel="noopener">Interest</a></td><td>What is interest, from the lender's side and the borrower's side? How is simple interest different from compound interest? Give one example of each.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Exit ticket</h3>
+  <div class="task">
+    <p>Aruzhan deposits 500 000₸ in a bank account that pays 15% compound interest per year.</p>
+    <ol type="a">
+      <li>How much will be in the account after 3 years?</li>
+      <li>How much interest has she earned?</li>
+      <li>How much more is this than she would earn with 15% simple interest?</li>
+    </ol>
+  </div>
+  <details>
+    <summary>Show answers</summary>
+    <div class="inner">
+      <p>a) 500 000 × 1.15<sup>3</sup> = <span class="result">760 437.50₸</span> &nbsp; b) <span class="result">260 437.50₸</span> &nbsp; c) Simple interest gives 225 000₸, so <span class="result">35 437.50₸</span> more.</p>
+    </div>
+  </details>
+</section>
+
+<section id="l2" class="lesson">
+  <h2>Lesson 2: Compound interest problem solving</h2>
+
+  <h3>Compound Percentage Change PPTX (continued)</h3>
+  <p>Suggested slides (choose as needed): 9 Gap fill, 10 Comparing bank accounts, 11 Deeper thinking ("more than double"), 13 Depreciation, 14 Multiple compound changes, 15 Finding a missing value, 16 Same subject different depth, 17 Deeper thinking, 18–21 Exercises.</p>
+
+  <h3>Challenge problems</h3>
+  <div class="task">
+    <span class="label">Problem 1 (7.7.15)</span>
+    <p>A businessman deposited a sum of money in a commercial bank at a fixed annual interest rate (more than 60%). In the first two years the deposit grew by 300 000₸, and by the end of the third year it was 800 000₸. Find the original deposit.</p>
+  </div>
+  <div class="task">
+    <span class="label">Problem 2 (7.7.16)</span>
+    <p>A man deposited a sum of money in a bank at a fixed monthly interest rate, expecting to earn 900 000₸ in a year. After six months he had to withdraw 400 000₸. What was the original deposit, if at the end of the year there was 2 000 000₸ in the account?</p>
+  </div>
+
+  <details>
+    <summary>Show solution to Problem 1</summary>
+    <div class="inner">
+      <p>Let the deposit be S thousand ₸ and the yearly multiplier q.</p>
+      <ul>
+        <li>After 2 years: Sq<sup>2</sup> − S = 300, so S(q<sup>2</sup> − 1) = 300.</li>
+        <li>After 3 years: Sq<sup>3</sup> = 800.</li>
+        <li>Divide: (q<sup>2</sup> − 1)/q<sup>3</sup> = 3/8, so 3q<sup>3</sup> − 8q<sup>2</sup> + 8 = 0.</li>
+        <li>q = 2 is a root: 24 − 32 + 8 = 0. Then (q − 2)(3q<sup>2</sup> − 2q − 4) = 0, and the other positive root is q = (1 + √13)/3 ≈ 1.535, a rate of about 53.5%, which is rejected because the rate is more than 60%.</li>
+        <li>So q = 2 (100% per year) and S = 800 ÷ 8 = 100.</li>
+      </ul>
+      <p><span class="result">Answer: 100 000₸.</span> Check: 100 000 → 200 000 → 400 000 (growth 300 000₸) → 800 000₸.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Show solution to Problem 2</summary>
+    <div class="inner">
+      <p>Let the deposit be S thousand ₸ and t = q<sup>6</sup>, the multiplier for six months.</p>
+      <ul>
+        <li>Planned: St<sup>2</sup> − S = 900, so S(t<sup>2</sup> − 1) = 900.</li>
+        <li>Actual: (St − 400)t = 2 000, so St<sup>2</sup> − 400t = 2 000.</li>
+        <li>Since St<sup>2</sup> = S + 900: S + 900 − 400t = 2 000, so S = 1 100 + 400t.</li>
+        <li>Substitute: (1 100 + 400t)(t<sup>2</sup> − 1) = 900. Try t = 1.25: 1 600 × 0.5625 = 900. ✓</li>
+        <li>So S = 1 100 + 500 = 1 600.</li>
+      </ul>
+      <p><span class="result">Answer: 1 600 000₸.</span> Check: after 6 months 1 600 000 × 1.25 = 2 000 000₸; withdrawing 400 000₸ leaves 1 600 000₸; after another 6 months 2 000 000₸. The monthly rate is 1.25<sup>1/6</sup> − 1 ≈ 3.79%.</p>
+    </div>
+  </details>
+
+  <p class="note">Both problems reward choosing a good unknown (the multiplier, not the percentage) and checking the answer against the story. Problem 2 is ideal for students who finish early.</p>
+</section>
+
+<section id="l3" class="lesson">
+  <h2>Lesson 3: Case study (Barrow programme)</h2>
+
+  <h3>The case</h3>
+  <div class="task">
+    <p>You have <b>850 000₸</b> and want to buy an iPhone 18 Pro, 256 GB, Burgundy. On the iSpace website it costs <b>849 990₸</b>, or you can pay in a 12-month instalment plan (рассрочка) with no extra charge: 849 990 ÷ 12 = <b>70 832.50₸</b> per month.</p>
+    <p><b>Option A:</b> Pay cash today.</p>
+    <p><b>Option B:</b> Put all 850 000₸ in a deposit with an annual interest rate of 12%, compounded monthly, and buy the phone in instalments. At the end of each month, after the interest is added, you withdraw 70 832.50₸ and pay that month's instalment.</p>
+    <p><b>Which option is better, and by how much?</b></p>
+  </div>
+  <p class="note">Price and instalment checked on ispace.kz in October 2026; ask students to check the current price on the site at the start of the lesson.</p>
+
+  <h3>Student questions</h3>
+  <ol>
+    <li>What is the monthly interest rate? Why?</li>
+    <li>Complete the table for 12 months: starting balance, interest, balance after interest, payment, end balance.</li>
+    <li>Which option leaves you with more money, and by how much?</li>
+    <li>The bank says "12% per year". What percentage do you actually earn in a year if you never withdraw? Link back to the open question from Lesson 1.</li>
+    <li>Extension: the shop changes its offer, and the instalment plan now costs 6% more than the cash price. Is Option B still better? Roughly what extra charge makes the two options equal?</li>
+    <li>What could go wrong with Option B in real life?</li>
+  </ol>
+
+  <details>
+    <summary>Show answer key</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Month</th><th class="num">Interest (1%)</th><th class="num">End balance after paying 70 832.50₸</th></tr></thead>
+        <tbody>
+          <tr><td class="key">1</td><td class="num">8 500.00</td><td class="num">787 667.50</td></tr>
+          <tr><td class="key">2</td><td class="num">7 876.68</td><td class="num">724 711.68</td></tr>
+          <tr><td class="key">3</td><td class="num">7 247.12</td><td class="num">661 126.29</td></tr>
+          <tr><td class="key">4</td><td class="num">6 611.26</td><td class="num">596 905.05</td></tr>
+          <tr><td class="key">5</td><td class="num">5 969.05</td><td class="num">532 041.61</td></tr>
+          <tr><td class="key">6</td><td class="num">5 320.42</td><td class="num">466 529.52</td></tr>
+          <tr><td class="key">7</td><td class="num">4 665.30</td><td class="num">400 362.32</td></tr>
+          <tr><td class="key">8</td><td class="num">4 003.62</td><td class="num">333 533.44</td></tr>
+          <tr><td class="key">9</td><td class="num">3 335.33</td><td class="num">266 036.27</td></tr>
+          <tr><td class="key">10</td><td class="num">2 660.36</td><td class="num">197 864.14</td></tr>
+          <tr><td class="key">11</td><td class="num">1 978.64</td><td class="num">129 010.28</td></tr>
+          <tr><td class="key">12</td><td class="num">1 290.10</td><td class="num">59 467.88</td></tr>
+        </tbody>
+      </table></div>
+      <ol>
+        <li>12% ÷ 12 = 1% per month, so the monthly multiplier is 1.01.</li>
+        <li>See the table.</li>
+        <li>Option A leaves 10₸. Option B leaves 59 467.88₸, so Option B is about <span class="result">59 458₸ better</span>: the phone, plus about 59 000₸ of interest. One-line check: 850 000 × 1.01<sup>12</sup> − 70 832.50 × (1.01<sup>12</sup> − 1)/0.01 ≈ 59 468₸.</li>
+        <li>1.01<sup>12</sup> − 1 ≈ 12.68% (the effective annual rate), more than the nominal 12%.</li>
+        <li>With a 6% charge, each payment is 75 082.45₸ and about 5 568₸ is left, so Option B is still slightly better. The options are roughly equal at an extra charge of about 6.6%.</li>
+        <li>Points to draw out: many deposits do not allow monthly withdrawals or pay a lower rate if you withdraw; the rate can change; missing an instalment payment can bring penalties; the phone price might change; and you must be disciplined enough not to spend the deposit.</li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Essential question</h3>
+  <div class="eq">Is an instalment plan a trap or a tool, and what do you need to know about compound interest to tell the difference?</div>
+  <p class="note"><b>ToK link (from the Y9 LTP):</b> the same mathematics that grows savings also grows debt. Does mathematics itself have moral implications, and does it matter that banks understand compound interest better than most of their customers?</p>
+</section>
+
+</main>
+<footer class="page-footer">Year 9 Mathematics · Compound interest sequence · Autumn Term 2026–27</footer>
+</body>
+</html>

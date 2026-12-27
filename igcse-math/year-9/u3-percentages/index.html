@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentages · Year 9 · Almaty Maths</title>
+<meta name="description" content="Percentages by proportion, percentage swaps, repeated change, simple and compound interest.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#16181D;--muted:#5D6472;--line:#D9DEE7;--soft:#F4F6FA;--accent:#1E6B3E;--accent-soft:#E4F3EA;--display:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#11141B;--ink:#E8EBF2;--muted:#9AA3B8;--line:#2B3243;--soft:#181D27;--accent:#7FD8A5;--accent-soft:#16291F;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:10px;padding:22px 0}
+nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font:700 14px var(--display)}
+nav b{font:700 18px var(--display)}
+.crumb{margin-left:auto;font-size:14px;color:var(--muted)}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600}
+.hero{padding:46px 0 34px}
+.eyebrow{font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:700 clamp(30px,6vw,52px)/1.08 var(--display);margin:0 0 14px;max-width:760px}
+.lede{font-size:18px;color:var(--muted);max-width:620px;margin:0}
+h2{font:600 15px var(--display);letter-spacing:.04em;margin:34px 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:inherit;background:var(--paper);transition:border-color .2s,transform .2s,box-shadow .2s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,70,40,.12);outline:none}
+.tag{align-self:flex-start;font:600 11px var(--body);padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.card h3{font:600 18px/1.25 var(--display);margin:4px 0 0}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--accent);font-size:14.5px}
+.card.soon{background:var(--soft);border-style:dashed}
+.card.soon .tag{background:transparent;border:1px solid var(--line);color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:48px 0 32px;border-top:1px solid var(--line);margin-top:48px}
+
+.unit-code{font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.count{font-size:13px;color:var(--muted)}
+.lesson{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 14px;background:var(--paper)}
+.lesson h3{font:600 17px/1.3 var(--display);margin:0 0 4px}
+.lesson p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.res a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;background:var(--soft);transition:border-color .15s,background .15s}
+.res a:hover,.res a:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+.res a i{font-style:normal;font-size:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--paper);flex:none}
+.res a.k-answers i,.res a.k-exit i{background:var(--muted)}
+.res a.k-teacher i{background:transparent;border:1px solid var(--muted);color:var(--muted)}
+.res small{color:var(--muted);font-size:11.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-size:11px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--paper)}
+.legend i.g{background:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="https://almatymaths.github.io/"><span class="logo" aria-hidden="true">AM</span><b>Almaty Maths</b></a><span class="crumb"><a href="../../">← IGCSE Mathematics</a></span></nav>
+  <header class="hero">
+    <p class="eyebrow">Year 9 · Unit 3</p>
+    <h1>Percentages</h1>
+    <p class="lede">Percentages by proportion, percentage swaps, repeated change, simple and compound interest.</p>
+  </header>
+  <h2>Lessons</h2>
+  <div class="legend"><span><i>▶</i>Slides</span><span><i>✦</i>Interactive</span><span><i>★</i>Game</span><span><i>✎</i>Worksheet</span><span><i class=g>✓</i>Answers</span><span><i class=g>⎘</i>Exit ticket</span></div>
+  <section class="lesson"><h3>Percentages by proportion</h3><p>Ratio tables for percentages of amounts, increase and decrease.</p><div class="res"><a class="k-slides" href="Percentages_by_Proportion.html" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>Lesson slides <small>HTML</small></a></div></section>
+  <section class="lesson"><h3>Percentage swap check</h3><p>Start-of-lesson cards: x% of y = y% of x.</p><div class="res"><a class="k-interactive" href="Percentage_Swap_Check.html" target="_blank" rel="noopener"><i aria-hidden="true">✦</i>Card activity <small>HTML</small></a></div></section>
+  <section class="lesson"><h3>Percentages rich tasks</h3><p>Multi-step percentage problems in real contexts.</p><div class="res"><a class="k-slides" href="Percentages_Rich_Tasks.html" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>Rich tasks <small>HTML</small></a><a class="k-sheet" href="Percentages_Rich_Tasks_Student_Sheet.pdf" target="_blank" rel="noopener"><i aria-hidden="true">✎</i>Student sheet <small>PDF</small></a></div></section>
+  <section class="lesson"><h3>Compound interest sequence</h3><p>Three lessons linking compound interest to savings and borrowing.</p><div class="res"><a class="k-teacher" href="Compound_Interest_Y9_Lesson_Sequence.html" target="_blank" rel="noopener"><i aria-hidden="true">T</i>Lesson sequence <small>HTML</small></a><a class="k-interactive" href="Lesson3_Student_Worksheet.html" target="_blank" rel="noopener"><i aria-hidden="true">✦</i>Cash or instalments? worksheet <small>HTML</small></a><a class="k-game" href="Lesson4_Debt_Game.html" target="_blank" rel="noopener"><i aria-hidden="true">★</i>The Debt Game <small>HTML</small></a></div></section>
+  <section class="lesson"><h3>Percentages Jeopardy</h3><p>Team revision game for the whole unit.</p><div class="res"><a class="k-game" href="Percentages_Jeopardy.html" target="_blank" rel="noopener"><i aria-hidden="true">★</i>Jeopardy game <small>HTML</small></a><a class="k-sheet" href="Percentages_Jeopardy_Team_Sheet.pdf" target="_blank" rel="noopener"><i aria-hidden="true">✎</i>Team sheet <small>PDF</small></a><a class="k-data" href="Blooket_Percentages_Y9.csv" download><i aria-hidden="true">↓</i>Blooket set (CSV) <small>CSV</small></a><a class="k-data" href="Blooket_Percentages_Review_Y9.csv" download><i aria-hidden="true">↓</i>Blooket review set (CSV) <small>CSV</small></a></div></section>
+  <footer>Almaty Maths · Mathematics resources for students.</footer>
+</div>
+</body>
+</html>
