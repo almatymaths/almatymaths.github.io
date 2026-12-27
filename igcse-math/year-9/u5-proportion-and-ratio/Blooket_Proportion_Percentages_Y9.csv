@@ -1,0 +1,27 @@
+"Blooket
+Import Template",,,,,,,
+Question #,Question Text,Answer 1,Answer 2,"Answer 3
+(Optional)","Answer 4
+(Optional)","Time Limit (sec)
+(Max: 300 seconds)","Correct Answer(s)
+(Only include Answer #)"
+1,Which table is set up correctly for 35% of 240 000₸?,"x ↔ 100%, 35 ↔ 240 000","240 000 ↔ 35%, x ↔ 100%","240 000 ↔ 100%, x ↔ 35%","35 ↔ 100%, x ↔ 240 000",20,3
+2,"Table: 480 ↔ 100%, 552 ↔ x%. Which equation comes from cross-multiplying?",480 × 552 = 100x,552x = 480 × 100,100x = 480 + 552,480x = 552 × 100,30,4
+3,"Table: 480 ↔ 100%, 552 ↔ x%. Find x.",87,115,72,15,30,2
+4,Rice rose from 480₸ to 552₸. Find the percentage increase.,72%,13%,15%,115%,40,3
+5,"Vertical method: going down the % column, 100% becomes 115%. What is the multiplier?",115,1.15,0.15,1.5,20,2
+6,"Table: x ↔ 100%, 5 940 ↔ 108%. Going UP the % column, 108% → 100%, we…",subtract 8,divide by 108,divide by 1.08,multiply by 1.08,30,3
+7,"After an 8% rise, a bill is 5 940₸. What was it before?",5 464.80₸,5 400₸,6 415.20₸,5 500₸,45,4
+8,A coat is 30% off and now costs 31 500₸. Which percentage goes with 31 500₸ in the table?,130%,70%,100%,30%,20,2
+9,A coat is 30% off and now costs 31 500₸. Find the price before the sale.,40 950₸,22 050₸,45 000₸,35 000₸,45,3
+10,Use a proportion to find 60% of 45 000₸.,18 000₸,2 700₸,75 000₸,27 000₸,30,4
+11,"Table: x ↔ 100%, 420 000 ↔ 120%. Find x.",300 000,350 000,504 000,336 000,40,2
+12,"Vertical method: going down the amount column, 4 000 becomes 4 600. What is the multiplier?",1.6,0.15,600,1.15,30,4
+13,A flat in Astana fell from 32 000 000₸ to 28 800 000₸. Find the percentage decrease.,3.2%,11.1%,10%,90%,45,3
+14,27 200₸ is 85% of the original price. Find the original price.,31 280₸,30 000₸,32 000₸,23 120₸,45,3
+15,"Table: x ↔ 100%, 62 400 ↔ 104%. Which calculation finds x?",62 400 × 104 ÷ 100,62 400 − 4,62 400 ÷ 100 × 4,62 400 × 100 ÷ 104,30,4
+16,A town's population grew by 4% to 62 400. What was it before?,60 000,59 904,64 896,58 400,45,1
+17,"In a percentage proportion table, the original (whole) amount always goes with…",100%,1%,0%,50%,15,1
+18,"12 is what percentage of 48? (Table: 48 ↔ 100%, 12 ↔ x%)",36%,25%,4%,400%,30,2
+19,"Cross-multiply: x ↔ 100%, 90 ↔ 75%. Find x.",15,120,165,67.5,40,2
+20,A phone costs 336 000₸ after a 20% discount. Find the original price.,356 000₸,403 200₸,268 800₸,420 000₸,45,4
